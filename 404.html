@@ -34,10 +34,11 @@
     page_location: window.location.href
   });
 </script>
+<link rel="stylesheet" href="/assets/css/site-navigation.css">
 </head>
 <body>
 
-<header class="site">
+<header class="site" data-sl-nav>
   <div class="container nav">
     <a href="/" class="brand" aria-label="SL Accounting Puerto Rico">
       <div class="brand-mark">
@@ -51,11 +52,34 @@
         <span class="sub">PUERTO RICO</span>
       </div>
     </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="/">Inicio</a>
-      <a href="/servicios/">Servicios</a>
-      <a href="/blog/">Blog</a>
-      <a href="/contacto/">Contacto</a>
+    <nav class="nav-links" id="site-primary-navigation" aria-label="Navegación principal">
+      <a href="/" data-en="Home">Inicio</a>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="services">
+        <summary data-en="Services">Servicios</summary>
+        <div class="sl-nav-submenu">
+          <a href="/contabilidad-mensual-corporaciones/" data-en="Monthly accounting">Contabilidad mensual</a>
+          <a href="/planillas-puerto-rico/" data-en="Tax return preparation">Preparación de planillas</a>
+          <a href="/clientes-atrasados/" data-en="Overdue filings">Clientes atrasados</a>
+          <a href="/servicios/" data-en="All services">Todos los servicios</a>
+        </div>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="resources">
+        <summary data-en="Resources">Recursos</summary>
+        <div class="sl-nav-submenu">
+          <a href="/herramientas/calendario-contributivo-pr/" data-en="Puerto Rico tax calendar">Calendario contributivo</a>
+          <a href="/herramientas/hoja-informacion-cliente/" data-en="Client Information Sheet">Hoja de Información del Cliente</a>
+          <a href="/herramientas/calculadora-alivio-contributivo-2025/" data-en="2025 Tax Relief Calculator">Calculadora de Alivio Contributivo 2025</a>
+          <a href="/blog/" data-en="Blog and guides">Blog y guías</a>
+        </div>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="firm">
+        <summary data-en="Firm">Firma</summary>
+        <div class="sl-nav-submenu">
+          <a href="/nosotros/" data-en="About us">Sobre nosotros</a>
+          <a href="/nosotros/#nosotros" data-en="Professional profile">Perfil profesional</a>
+        </div>
+      </details>
+      <a href="/contacto/" data-en="Contact">Contacto</a>
     </nav>
   </div>
 </header>

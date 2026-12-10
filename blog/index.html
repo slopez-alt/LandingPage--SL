@@ -58,11 +58,12 @@
     page_location: window.location.href
   });
 </script>
+<link rel="stylesheet" href="/assets/css/site-navigation.css">
 </head>
 <body>
 
 <!-- ============ HEADER ============ -->
-<header class="site">
+<header class="site" data-sl-nav>
   <div class="container nav">
     <a href="/" class="brand" aria-label="SL Accounting Puerto Rico">
       <div class="brand-mark">
@@ -76,29 +77,39 @@
         <span class="sub" data-en="PUERTO RICO">PUERTO RICO</span>
       </div>
     </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="/" data-en="Home" data-track-event="nav_click" data-track-section="header" data-track-label="nav_inicio">Inicio</a>
-      <a href="/servicios/" data-en="Services" data-track-event="nav_click" data-track-section="header" data-track-label="nav_servicios">Servicios</a>
-      <a href="/clientes-atrasados/" data-en="Late filings" data-track-event="nav_click" data-track-section="header" data-track-label="nav_atrasados">Clientes atrasados</a>
-      <a href="/nosotros/" data-en="About Us" data-track-event="nav_click" data-track-section="header" data-track-label="nav_nosotros">Nosotros</a>
-      <div class="nav-dropdown">
-        <button class="nav-drop-toggle" type="button" aria-expanded="false" data-en="Tools">Herramientas</button>
-        <div class="nav-dropdown-menu">
-          <a href="/herramientas/calculadora-alivio-contributivo-2025/" data-en="2025 Tax Relief Calculator">Calculadora de Alivio Contributivo 2025</a>
-          <a href="/herramientas/calendario-contributivo-pr/" data-en="PR Tax Calendar">Calendario Contributivo PR</a>
-          <a href="/herramientas/hoja-informacion-cliente/" data-en="Client Information Sheet">Hoja de Información del Cliente</a>
+    <nav class="nav-links" id="site-primary-navigation" aria-label="Navegación principal">
+      <a href="/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_inicio" data-en="Home">Inicio</a>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="services">
+        <summary data-en="Services">Servicios</summary>
+        <div class="sl-nav-submenu">
+          <a href="/contabilidad-mensual-corporaciones/" data-en="Monthly accounting">Contabilidad mensual</a>
+          <a href="/planillas-puerto-rico/" data-en="Tax return preparation">Preparación de planillas</a>
+          <a href="/clientes-atrasados/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_atrasados" data-en="Overdue filings">Clientes atrasados</a>
+          <a href="/servicios/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_servicios" data-en="All services">Todos los servicios</a>
         </div>
-      </div>
-      <a href="/blog/" data-en="Blog" data-track-event="nav_click" data-track-section="header" data-track-label="nav_blog">Blog</a>
-      <a href="/contacto/" data-en="Contact" data-track-event="nav_click" data-track-section="header" data-track-label="nav_contacto">Contacto</a>
-      <button class="lang lang-mob-only" type="button" aria-label="ES/EN · Cambiar idioma" onclick="document.getElementById('langToggle').click()"><span data-l="es" class="on">ES</span><span class="sep">/</span><span data-l="en">EN</span></button>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="resources" data-section-current>
+        <summary data-en="Resources">Recursos</summary>
+        <div class="sl-nav-submenu">
+          <a href="/herramientas/calendario-contributivo-pr/" data-en="Puerto Rico tax calendar">Calendario contributivo</a>
+          <a href="/herramientas/hoja-informacion-cliente/" data-en="Client Information Sheet">Hoja de Información del Cliente</a>
+          <a href="/herramientas/calculadora-alivio-contributivo-2025/" data-en="2025 Tax Relief Calculator">Calculadora de Alivio Contributivo 2025</a>
+          <a href="/blog/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_blog" aria-current="page" data-en="Blog and guides">Blog y guías</a>
+        </div>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="firm">
+        <summary data-en="Firm">Firma</summary>
+        <div class="sl-nav-submenu">
+          <a href="/nosotros/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_nosotros" data-en="About us">Sobre nosotros</a>
+          <a href="/nosotros/#nosotros" data-en="Professional profile">Perfil profesional</a>
+        </div>
+      </details>
+      <a href="/contacto/" data-track-event="nav_click" data-track-section="header" data-track-label="nav_contacto" data-en="Contact">Contacto</a>
     </nav>
     <div class="nav-cta">
       <button class="lang" id="langToggle" type="button" aria-label="ES/EN · Cambiar idioma" data-track-event="lang_toggle" data-track-section="header" data-track-label="idioma_es_en"><span data-l="es" class="on">ES</span><span class="sep">/</span><span data-l="en">EN</span></button>
       <a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="header" data-track-label="revisar_cumplimiento" data-en-html="Review my compliance <span class=&quot;arr&quot;></span>">Revisar mi cumplimiento <span class="arr"></span></a>
-      <button class="menu-toggle" aria-label="Menu">
-        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
+      <button class="menu-toggle" type="button" aria-controls="site-primary-navigation" aria-expanded="false"><span data-en="Menu">Menú</span></button>
     </div>
   </div>
 </header>
@@ -385,6 +396,10 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
+<div class="sl-whatsapp-row">
+  <div class="container"><a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp" data-track-event="cta_click" data-track-section="float" data-track-label="whatsapp_flotante" data-en="Write via WhatsApp">Escribir por WhatsApp</a></div>
+</div>
+
 <footer class="site">
   <div class="container">
     <div class="foot-grid">
@@ -453,15 +468,6 @@
   </div>
 </footer>
 
-<!-- ============ WHATSAPP FLOATING ============ -->
-<a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp" data-track-event="cta_click" data-track-section="float" data-track-label="whatsapp_flotante">
-  <span class="ico">
-    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.27-.1-.46-.15-.66.15-.2.3-.76.95-.93 1.15-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.34.46-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.58-.9-2.17-.24-.58-.49-.5-.66-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.03 1-1.03 2.44 0 1.44 1.06 2.83 1.21 3.03.15.2 2.09 3.18 5.06 4.46.71.3 1.26.48 1.69.62.71.22 1.35.19 1.86.12.57-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.27-.2-.57-.35z" fill="#fff"/><path d="M20.5 3.5C18.3 1.3 15.3.1 12.1.1 5.5.1.2 5.5.2 12.1c0 2.1.55 4.16 1.6 5.97L0 24l6.1-1.6c1.75.95 3.72 1.45 5.73 1.45h.01c6.59 0 11.97-5.36 11.97-11.95 0-3.2-1.24-6.2-3.31-8.4zm-8.4 18.4h-.01c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-3.79.99 1.01-3.7-.24-.38c-1-1.6-1.54-3.45-1.54-5.34 0-5.55 4.52-10.06 10.07-10.06 2.7 0 5.22 1.05 7.13 2.96 1.9 1.9 2.95 4.43 2.94 7.12 0 5.55-4.52 10.04-10.1 10.04z" fill="#fff"/></svg>
-  </span>
-  <span class="lbl-long" data-en="Chat on WhatsApp">Escríbenos por WhatsApp</span>
-  <span class="lbl-short">WhatsApp</span>
-</a>
-
-<script defer src="/assets/js/main.min.js"></script>
+<script defer src="/assets/js/main.min.js?v=nav-03"></script>
 </body>
 </html>

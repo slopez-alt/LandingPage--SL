@@ -74,3 +74,12 @@ NODE_PATH="$TEST_DEPS/node_modules" node _tests/home-browser.cjs
 ```
 
 Verifica los recorridos comerciales a 320, 390, 768 y 1440 px: servicios, precios, medición interceptada, FAQ con teclado, cambio de idioma y navegación a Contacto. Se puede indicar `SL_ORIGIN=https://accountingsl.com` para ejecutar contra el sitio publicado. `SL_CURL_REPLAY=1` utiliza las respuestas públicas cuando el navegador no puede acceder directamente al dominio.
+
+## Navegación global (asignación 03)
+
+```sh
+python3 scripts/build-site-navigation.py --check
+NODE_PATH="$TEST_DEPS/node_modules" node _tests/navigation-browser.cjs
+```
+
+Se comprueban tamaños táctiles, Escape, orden de enfoque, cambio de orientación, grupos sin JavaScript, versión inglesa y acceso a WhatsApp sin cubrir elementos ni imprimirse. `SL_ENGINE=webkit` utiliza el motor de Playwright. `SL_ORIGIN=https://accountingsl.com` permite probar las rutas publicadas; `SL_CURL_REPLAY=1` ejecuta en navegador los archivos públicos obtenidos por HTTP.

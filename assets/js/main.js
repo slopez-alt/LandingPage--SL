@@ -111,8 +111,10 @@
     });
   })();
 
+  // Compatibility for browsers still holding the previous static HTML.
   // -------- NAV DROPDOWN: HERRAMIENTAS --------
   (function(){
+    if (document.querySelector('header[data-sl-nav]')) return;
     const dropdowns = document.querySelectorAll('.nav-dropdown');
     if (!dropdowns.length) return;
 
@@ -153,6 +155,7 @@
 
   // -------- MOBILE MENU --------
   (function(){
+    if (document.querySelector('header[data-sl-nav]')) return;
     const toggle = document.querySelector('.menu-toggle');
     const nav    = document.querySelector('.nav-links');
     if(!toggle || !nav) return;
@@ -202,6 +205,89 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
+  })();
+
+  // -------- SHARED NAVIGATION: native disclosures + mobile panel --------
+  (function(){
+    const header = document.querySelector('header[data-sl-nav]');
+    if (!header) return;
+    const nav = header.querySelector('.nav-links');
+    const trigger = header.querySelector('.menu-toggle');
+    if (!nav || !trigger) return;
+    const langToggle = header.querySelector('#langToggle');
+    const label = trigger.querySelector('span');
+    const groups = Array.from(nav.querySelectorAll('details[data-nav-group]'));
+    const small = window.matchMedia('(max-width: 899px), (max-height: 520px) and (pointer: coarse)');
+
+    function isOpen() { return nav.classList.contains('mob-open'); }
+    function updateLabels() {
+      const en = document.documentElement.lang.startsWith('en');
+      nav.setAttribute('aria-label', en ? 'Main navigation' : 'Navegación principal');
+      if (langToggle) langToggle.setAttribute('aria-label', en ? 'ES/EN · Change language' : 'ES/EN · Cambiar idioma');
+      if (label) label.textContent = isOpen() ? (en ? 'Close' : 'Cerrar') : (en ? 'Menu' : 'Menú');
+    }
+    function closeGroups(except) {
+      groups.forEach(group => { if (group !== except && group.open) group.open = false; });
+    }
+    function setMenu(open, restoreFocus) {
+      nav.classList.toggle('mob-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (!open) closeGroups();
+      updateLabels();
+      if (restoreFocus && small.matches) trigger.focus({preventScroll:true});
+    }
+
+    groups.forEach(group => {
+      // Summary retains native pointer, keyboard and screen-reader semantics.
+      group.addEventListener('toggle', () => { if (group.open) closeGroups(group); });
+    });
+    trigger.addEventListener('click', () => {
+      const open = !isOpen();
+      setMenu(open, !open);
+      if (open) nav.querySelector('a').focus({preventScroll:true});
+    });
+
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      // Navigation stays native, including modified clicks and new tabs.
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (small.matches && isOpen()) setMenu(false, false);
+      else closeGroups();
+    });
+
+    function dismissWhenOutside(target) {
+      if (header.contains(target)) return;
+      if (isOpen()) setMenu(false, false);
+      else closeGroups();
+    }
+    document.addEventListener('click', event => dismissWhenOutside(event.target));
+    document.addEventListener('focusin', event => dismissWhenOutside(event.target));
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const group = event.target.closest('details[data-nav-group][open]') || groups.find(item => item.open);
+      if (group) {
+        event.preventDefault();
+        group.open = false;
+        group.querySelector('summary').focus({preventScroll:true});
+      } else if (small.matches && isOpen()) {
+        event.preventDefault();
+        setMenu(false, true);
+      }
+    });
+
+    function resetLayout() {
+      const active = document.activeElement;
+      const inside = nav.contains(active);
+      setMenu(false, inside);
+      if (!small.matches && (active === trigger || (inside && !active.getClientRects().length))) {
+        (nav.querySelector('a[aria-current]') || nav.querySelector('a')).focus({preventScroll:true});
+      }
+    }
+    if (small.addEventListener) small.addEventListener('change', resetLayout);
+    else small.addListener(resetLayout); // Older Safari.
+    document.addEventListener('sl:langchange', updateLabels);
+    updateLabels();
+    header.classList.add('sl-nav-ready');
   })();
 
   // -------- 2025 TAX RELIEF CALCULATOR --------

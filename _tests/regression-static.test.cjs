@@ -50,10 +50,10 @@ test('blog Article and Open Graph dates agree; declared alternates resolve', () 
  }
 });
 
-test('marketing page has both language controls and three distinct conversion cards', () => {
+test('marketing page has a shared bilingual control and three distinct conversion cards', () => {
  const html=get('planillas-puerto-rico/index.html');
  assert.match(html,/id="langToggle"/);
- assert.match(html,/class="lang lang-mob-only"/);
+ assert.match(html,/class="menu-toggle"[^>]*aria-controls="site-primary-navigation"/);
  assert.match(html,/<h1[^>]+data-en="Tax return preparation in Puerto Rico"/);
  assert.deepEqual([...html.matchAll(/data-track-section="service_card" data-track-label="([^"]+)"/g)].map(x=>x[1]),
  ['individuos','cuenta_propia','negocios']);

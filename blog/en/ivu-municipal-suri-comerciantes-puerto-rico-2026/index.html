@@ -72,16 +72,41 @@
 <style>*,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:'Geist','Geist Fallback','Helvetica Neue',Helvetica,Arial,sans-serif;background:#F5F1E8;color:#1a2540} .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px} img{max-width:100%;height:auto} .brand-mark{width:32px} .brand-mark img{width:100%;height:auto;display:block}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQFQZD4KT0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQFQZD4KT0',{page_title:document.title,page_location:window.location.href});</script>
+<link rel="stylesheet" href="/assets/css/site-navigation.css">
 </head>
 <body>
-<header class="site"><div class="container nav">
+<header class="site" data-sl-nav><div class="container nav">
     <a href="/" class="brand" aria-label="SL Accounting Puerto Rico"><div class="brand-mark"><picture><source srcset="/assets/logo.webp" type="image/webp"><img src="/assets/logo.png" alt="SL monogram" width="80" height="132" loading="eager" fetchpriority="high"></picture></div><div class="brand-name"><span class="nm">SL Accounting</span><span class="sub">PUERTO RICO</span></div></a>
-    <nav class="nav-links" aria-label="Main"><a href="/">Home</a><a href="/servicios/">Services</a><a href="/clientes-atrasados/">Late filings</a><a href="/nosotros/">About Us</a>
-      <div class="nav-dropdown"><button class="nav-drop-toggle" type="button" aria-expanded="false">Tools</button><div class="nav-dropdown-menu"><a href="/herramientas/calculadora-alivio-contributivo-2025/">2025 Tax Relief Calculator</a><a href="/herramientas/calendario-contributivo-pr/">PR Tax Calendar</a><a href="/herramientas/hoja-informacion-cliente/">Client Information Sheet</a></div></div>
-      <a href="/blog/en/">Blog</a><a href="/contacto/">Contact</a>
-      <button class="lang lang-mob-only" type="button" aria-label="ES/EN · Cambiar idioma" onclick="document.getElementById('langToggle').click()"><span data-l="es">ES</span><span class="sep">/</span><span data-l="en" class="on">EN</span></button>
+    <nav class="nav-links" id="site-primary-navigation" aria-label="Main navigation">
+      <a href="/" data-en="Home">Home</a>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="services">
+        <summary data-en="Services">Services</summary>
+        <div class="sl-nav-submenu">
+          <a href="/contabilidad-mensual-corporaciones/" data-en="Monthly accounting">Monthly accounting</a>
+          <a href="/planillas-puerto-rico/" data-en="Tax return preparation">Tax return preparation</a>
+          <a href="/clientes-atrasados/" data-en="Overdue filings">Overdue filings</a>
+          <a href="/servicios/" data-en="All services">All services</a>
+        </div>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="resources" data-section-current>
+        <summary data-en="Resources">Resources</summary>
+        <div class="sl-nav-submenu">
+          <a href="/herramientas/calendario-contributivo-pr/" data-en="Puerto Rico tax calendar">Puerto Rico tax calendar</a>
+          <a href="/herramientas/hoja-informacion-cliente/" data-en="Client Information Sheet">Client Information Sheet</a>
+          <a href="/herramientas/calculadora-alivio-contributivo-2025/" data-en="2025 Tax Relief Calculator">2025 Tax Relief Calculator</a>
+          <a href="/blog/en/" data-section-current data-en="Blog and guides">Blog and guides</a>
+        </div>
+      </details>
+      <details class="sl-nav-group" name="sl-primary-nav" data-nav-group="firm">
+        <summary data-en="Firm">Firm</summary>
+        <div class="sl-nav-submenu">
+          <a href="/nosotros/" data-en="About us">About us</a>
+          <a href="/nosotros/#nosotros" data-en="Professional profile">Professional profile</a>
+        </div>
+      </details>
+      <a href="/contacto/" data-en="Contact">Contact</a>
     </nav>
-    <div class="nav-cta"><button class="lang" id="langToggle" type="button" aria-label="ES/EN · Cambiar idioma"><span data-l="es">ES</span><span class="sep">/</span><span data-l="en" class="on">EN</span></button><a href="/contacto/" class="btn btn-primary">Review my compliance <span class="arr"></span></a><button class="menu-toggle" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg></button></div>
+    <div class="nav-cta"><button class="lang" id="langToggle" type="button" aria-label="ES/EN · Cambiar idioma"><span data-l="es">ES</span><span class="sep">/</span><span data-l="en" class="on">EN</span></button><a href="/contacto/" class="btn btn-primary">Review my compliance <span class="arr"></span></a><button class="menu-toggle" type="button" aria-controls="site-primary-navigation" aria-expanded="false"><span data-en="Menu">Menu</span></button></div>
 </div></header>
 <main id="main-content">
 <section style="padding:60px 0 48px;background:var(--ivory);border-bottom:1px solid var(--line)"><div class="container"><div>
@@ -346,6 +371,10 @@
     </div>
 </div></section>
 </main>
+<div class="sl-whatsapp-row">
+  <div class="container"><a href="https://wa.me/17879617041?text=Hello%2C%20I%20need%20help%20with%20Municipal%20IVU%20in%20SURI." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp" data-en="Write via WhatsApp">Write via WhatsApp</a></div>
+</div>
+
 <footer class="site">
   <div class="container">
     <div class="foot-grid">
@@ -414,7 +443,7 @@
     </div>
   </div>
 </footer>
-<a href="https://wa.me/17879617041?text=Hello%2C%20I%20need%20help%20with%20Municipal%20IVU%20in%20SURI." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><span class="lbl-short">WhatsApp</span></a>
-<script defer src="/assets/js/main.min.js"></script>
+
+<script defer src="/assets/js/main.min.js?v=nav-03"></script>
 </body>
 </html>
