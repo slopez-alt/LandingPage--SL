@@ -1087,53 +1087,44 @@
     // 5) Envio del formulario. El formulario vive en un iframe de Tally, asi que
     //    no hay evento submit local: Tally publica un postMessage al enviarse.
     //    Solo se lee el tipo de evento; nunca las respuestas.
-    var formSubmitted = false;
+    var submittedForms = new WeakSet();
 
-    // form_id real, extraido del src del embed (p.ej. 'kdJ6rM'). No es un dato
-    // del usuario: identifica el formulario, no a quien lo llena.
-    var TALLY_FORM_ID = (function(){
-      var f = document.querySelector('iframe[data-tally-src], iframe[src*="tally.so"]');
-      if (!f) return '';
-      var src = f.getAttribute('data-tally-src') || f.getAttribute('src') || '';
-      var m = src.match(/tally\.so\/embed\/([A-Za-z0-9]+)/);
-      return m ? m[1] : '';
-    })();
-
-    // Acepta el mensaje si viene de tally.so o de uno de los iframes de Tally
-    // que hay en esta pagina. Evita escuchar a cualquier origen.
-    function fromTally(e){
-      if (typeof e.origin === 'string' && e.origin.indexOf('tally.so') > -1) return true;
-      var frames = document.querySelectorAll('iframe[data-tally-src], iframe[src*="tally.so"]');
+    // Only recognize the configured Tally embed, not other frames or origins.
+    function tallyFormFromMessage(e){
+      if (!e || !e.source || e.origin !== 'https://tally.so') return null;
+      var frames = document.querySelectorAll('iframe[data-tally-src], iframe[src^="https://tally.so/embed/"]');
       for (var i = 0; i < frames.length; i++){
-        if (frames[i].contentWindow === e.source) return true;
+        var frame = frames[i];
+        if (frame.contentWindow !== e.source) continue;
+        var raw = frame.getAttribute('data-tally-src') || frame.getAttribute('src') || '';
+        var url;
+        try { url = new URL(raw, location.href); } catch (err) { return null; }
+        var id = url.pathname.match(/^\/embed\/([A-Za-z0-9]+)\/?$/);
+        if (url.origin === e.origin && id) return {frame:frame,id:id[1]};
       }
-      return false;
+      return null;
     }
 
     window.addEventListener('message', function(e){
-      if (!e || !e.data || !fromTally(e)) return;
-      var payload = e.data;
-      if (typeof payload === 'string'){
-        if (payload.indexOf('Tally.FormSubmitted') === -1) return;
-        try { payload = JSON.parse(payload); } catch (err) { return; }
+      var form = tallyFormFromMessage(e);
+      if (!form || !e.data || submittedForms.has(form.frame)) return;
+      var message = e.data;
+      if (typeof message === 'string'){
+        try { message = JSON.parse(message); } catch (err) { return; }
       }
-      if (!payload || payload.event !== 'Tally.FormSubmitted') return;
-      if (formSubmitted) return;   // un solo evento por carga de pagina
-      formSubmitted = true;
-      // AVISO: payload.payload.fields contiene TODAS las respuestas del
-      // formulario, incluidos nombre, email y telefono. No leer ni reenviar
-      // ese arreglo a GA4 bajo ninguna circunstancia. Aqui solo se usa el
-      // nombre del evento. Si algun dia se quiere registrar la categoria
-      // seleccionada en "¿Como podriamos ayudarle?", debe hacerse con una
-      // tabla de equivalencias cerrada (allowlist) que traduzca la opcion a un
-      // valor normalizado, y nunca enviando el texto crudo de la respuesta.
+      if (!message || message.event !== 'Tally.FormSubmitted') return;
+      // Read the optional form identifier only; never forward answers.
+      var id = message.payload && message.payload.formId;
+      if (id && id !== form.id) return;
+      if (typeof window.gtag !== 'function') return;
       send('contact_form_submit', {
-        contact_method:   'form',
-        form_name:        'contact',
-        form_id:          TALLY_FORM_ID,
-        cta_location:     'tally_embed',
-        landing_intent:   LANDING_INTENT
+        contact_method: 'form',
+        form_name: 'contact',
+        form_id: form.id,
+        cta_location: 'tally_embed',
+        landing_intent: LANDING_INTENT
       });
+      submittedForms.add(form.frame);
     });
 
     // ---- Observador comun para "visto de verdad" -----------------------------
