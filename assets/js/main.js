@@ -34,6 +34,8 @@
 
     // Placeholders on inputs
     const phTargets = document.querySelectorAll('[data-en-placeholder]');
+    const hrefTargets = document.querySelectorAll('a[href][data-en-href]');
+    hrefTargets.forEach(el => el.setAttribute('data-es-href', el.getAttribute('href')));
 
     function getBlogAltLangPath(targetLang) {
       var path = window.location.pathname;
@@ -68,6 +70,7 @@
           el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
         }
       });
+      hrefTargets.forEach(el => el.setAttribute('href', el.getAttribute(lang === 'en' ? 'data-en-href' : 'data-es-href')));
       phTargets.forEach(el => {
         el.placeholder = el.getAttribute(lang === 'en' ? 'data-en-placeholder' : 'data-es-placeholder') || '';
       });
