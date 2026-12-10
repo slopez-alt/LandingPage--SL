@@ -37,20 +37,19 @@
     const hrefTargets = document.querySelectorAll('a[href][data-en-href]');
     hrefTargets.forEach(el => el.setAttribute('data-es-href', el.getAttribute('href')));
 
+    const isBlog = /^\/blog(?:\/|$)/.test(window.location.pathname);
+    const blogLanguage = /^\/blog\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'es';
+
     function getBlogAltLangPath(targetLang) {
-      var path = window.location.pathname;
-      if (path.endsWith('/index.html')) path = path.slice(0, -'index.html'.length);
-      if (!path.endsWith('/')) path += '/';
-      if (targetLang === 'en') {
-        if (path === '/blog/') return '/blog/en/';
-        if (path.indexOf('/blog/') === 0 && path.indexOf('/blog/en/') !== 0) {
-          return '/blog/en/' + path.slice('/blog/'.length);
-        }
-      } else {
-        if (path === '/blog/en/') return '/blog/';
-        if (path.indexOf('/blog/en/') === 0) {
-          return '/blog/' + path.slice('/blog/en/'.length);
-        }
+      if (!isBlog) return null;
+      const variants = document.querySelectorAll('head link[rel="alternate"][hreflang][href]');
+      for (const link of variants) {
+        if (link.hreflang.toLowerCase().split('-')[0] !== targetLang) continue;
+        const url = new URL(link.getAttribute('href'), window.location.origin);
+        if (url.origin !== window.location.origin && url.origin !== 'https://accountingsl.com') continue;
+        if (!/^\/blog\//.test(url.pathname)) continue;
+        if (/^\/blog\/en(?:\/|$)/.test(url.pathname) !== (targetLang === 'en')) continue;
+        if (url.pathname !== window.location.pathname) return url.pathname;
       }
       return null;
     }
@@ -61,7 +60,7 @@
       });
     }
 
-    function setLang(lang){
+    function setLang(lang, persist = true){
       document.documentElement.setAttribute('lang', lang);
       targets.forEach(el => {
         if (el.hasAttribute('data-en-html')) {
@@ -78,18 +77,26 @@
         s.classList.toggle('on', s.getAttribute('data-l') === lang);
       });
       updateBlogNavLinks(lang);
-      try { localStorage.setItem('sl_lang', lang); } catch(e) {}
+      if (persist) { try { localStorage.setItem('sl_lang', lang); } catch(e) {} }
       document.dispatchEvent(new CustomEvent('sl:langchange', { detail: { lang: lang } }));
     }
 
     let current = 'es';
-    if (window.location.pathname.indexOf('/blog/en') === 0) current = 'en';
-    try {
-      const stored = localStorage.getItem('sl_lang');
-      if (stored === 'en' || stored === 'es') current = stored;
-    } catch(e) {}
-    if (window.location.pathname.indexOf('/blog/en') === 0) current = 'en';
-    if (current === 'en') setLang('en');
+    if (isBlog) {
+      // The body is translated at its own URL, not by the saved preference.
+      current = blogLanguage;
+      setLang(current, false);
+      if (!getBlogAltLangPath(current === 'es' ? 'en' : 'es')) {
+        document.querySelectorAll('#langToggle, .lang-mob-only').forEach(el => el.remove());
+        return;
+      }
+    } else {
+      try {
+        const stored = localStorage.getItem('sl_lang');
+        if (stored === 'en' || stored === 'es') current = stored;
+      } catch(e) {}
+      if (current === 'en') setLang('en');
+    }
 
     TOGGLE.addEventListener('click', () => {
       const next = (current === 'es') ? 'en' : 'es';
