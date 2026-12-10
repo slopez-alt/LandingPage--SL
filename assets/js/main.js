@@ -1274,6 +1274,10 @@
       '/contable-en-puerto-rico',
       '/contable-en-caguas',
       '/contabilidad-mensual-corporaciones',
+      '/planillas-puerto-rico',
+      '/herramientas/calendario-contributivo-pr',
+      '/blog/retencion-en-el-origen-puerto-rico',
+      '/blog/contribucion-estimada-puerto-rico',
       '/clientes-atrasados',
       '/servicios'
     ];
