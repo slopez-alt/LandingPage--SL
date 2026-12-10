@@ -593,6 +593,11 @@
 
     function daysLabel(days) {
       const lang = getCurrentLang();
+      if (days < 0) {
+        const elapsed = -days;
+        return lang === 'en' ? (elapsed === 1 ? '1 day ago' : elapsed + ' days ago') :
+          (elapsed === 1 ? 'Venció hace 1 día' : 'Venció hace ' + elapsed + ' días');
+      }
       if (days === 0) return lang === 'en' ? 'Today' : 'Hoy';
       if (days === 1) return lang === 'en' ? '1 day left' : 'Falta 1 día';
       return lang === 'en' ? days + ' days left' : 'Faltan ' + days + ' días';
@@ -628,6 +633,15 @@
     }
 
     function filterByAgendaRange(events) {
+      if (state.agendaRange === 'year') {
+        const year = state.viewDate.getFullYear();
+        const today = startOfDay(state.today);
+        return events.filter(function(event){ return event.dueDate.getFullYear() === year; })
+          .map(function(event){
+            const daysRemaining = Math.round((startOfDay(event.dueDate) - today) / 86400000);
+            return Object.assign({}, event, { daysRemaining: daysRemaining, urgency: getUrgency(daysRemaining) });
+          }).sort(function(a, b){ return a.dueDate - b.dueDate; });
+      }
       const upcoming = getUpcomingDeadlines(events, state.today);
       if (state.agendaRange === '7') return upcoming.filter(function(event){ return event.daysRemaining <= 7; }).slice(0, 10);
       if (state.agendaRange === '30') return upcoming.filter(function(event){ return event.daysRemaining <= 30; }).slice(0, 10);
@@ -636,7 +650,7 @@
           return event.dueDate.getFullYear() === state.today.getFullYear() && event.dueDate.getMonth() === state.today.getMonth();
         }).slice(0, 10);
       }
-      return upcoming.filter(function(event){ return event.dueDate.getFullYear() === state.viewDate.getFullYear(); }).slice(0, 10);
+      return [];
     }
 
     function renderDashboard(events, rules) {
@@ -728,7 +742,11 @@
     function renderAgenda(events) {
       const selected = filterByAgendaRange(events).filter(function(event){ return !event.requiresReview || event.isApproximate; });
       if (!selected.length) {
-        els.deadlineList.innerHTML = '<div class="deadline-empty">' + (getCurrentLang() === 'en' ? 'No upcoming deadlines for this range.' : 'No hay próximos vencimientos para este rango.') + '</div>';
+        const lang = getCurrentLang();
+        const message = state.agendaRange === 'year'
+          ? (lang === 'en' ? 'No deadlines for this year and filter.' : 'No hay vencimientos para este año y filtro.')
+          : (lang === 'en' ? 'No upcoming deadlines for this range.' : 'No hay próximos vencimientos para este rango.');
+        els.deadlineList.innerHTML = '<div class="deadline-empty">' + message + '</div>';
         return;
       }
       els.deadlineList.innerHTML = selected.map(function(event){
