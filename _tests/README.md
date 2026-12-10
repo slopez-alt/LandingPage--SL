@@ -64,3 +64,13 @@ NODE_PATH="$TEST_DEPS/node_modules" node _tests/design-system-browser.cjs
 ```
 
 Verifica el ancho y enfoque en Inicio, Calendario, Servicios, Planillas y Contacto a 390 y 1440 px, así como la cuadrícula del calendario y la iconografía funcional. Para generar PNG, pasa un directorio existente en `SL_SCREENSHOTS`; usa `SL_DESIGN_BASELINE=1` solo si pruebas el sitio anterior a la asignación. `SL_ORIGIN` y `SL_CHROMIUM` se pueden ajustar al entorno.
+
+## Inicio (asignación 02)
+
+Con Playwright y el mismo servidor estático:
+
+```sh
+NODE_PATH="$TEST_DEPS/node_modules" node _tests/home-browser.cjs
+```
+
+Verifica los recorridos comerciales a 320, 390, 768 y 1440 px: servicios, precios, medición interceptada, FAQ con teclado, cambio de idioma y navegación a Contacto. Se puede indicar `SL_ORIGIN=https://accountingsl.com` para ejecutar contra el sitio publicado. `SL_CURL_REPLAY=1` utiliza las respuestas públicas cuando el navegador no puede acceder directamente al dominio.
