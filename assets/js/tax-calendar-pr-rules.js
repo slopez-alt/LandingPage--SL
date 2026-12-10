@@ -43,16 +43,17 @@
   "499 R-3 — Annual Reconciliation Income Tax Withheld",
   "Chauffeur's Insurance — Seguro de Choferes",
   "Declaraciones Informativas",
-  "480.6B.1 — Annual Reconciliation Withholding on Services",
+  "480.6B.1 — Reconciliación Anual de Otros Ingresos Sujetos a Retención",
   "State Insurance Fund (CFSE) — 2do Pago Semestral",
   "Planilla Pass-Through Entity (Entidad Conducto)",
   "Planilla de Individuos — Hacienda PR",
   "Planilla de Corporación — Hacienda PR",
   "Form 1040-SS — Self-Employment Tax Return PR",
   "Planilla Federal Individuo — IRS Form 1040",
+  "480.6C — Pagos a No Residentes o por Servicios de Fuentes Fuera de PR",
   "480.30 — Annual Return Withholding Non-Residents",
   "Patente Municipal — Declaración de Volumen de Negocios",
-  "Informe Anual de Corporación / LLC Annual Report",
+  "Derecho anual de LLCs",
   "Planilla Propiedad Mueble (CRIM)",
   "Informe Anual de Negocios Exentos",
   "Planilla Exempt Corporation / Org. Exenta",
@@ -957,7 +958,7 @@
     "id": "w-2-pr-499r-2-and-w-3-pr-comprobantes-de-retencion",
     "sourceKey": "W-2 PR (499R-2) & W-3 PR — Comprobantes de Retención",
     "title": "W-2 PR (499R-2) & W-3 PR — Comprobantes de Retención",
-    "agency": "SSA + Hacienda",
+    "agency": "Hacienda PR + SSA",
     "appliesTo": [
       "Patronal"
     ],
@@ -1026,15 +1027,15 @@
     "sourceConfirmed": true,
     "sourceStatus": "confirmed",
     "dueRuleText": "28 de febrero",
-    "notes": "Todas las personas que realicen pagos por rentas, compensaciones, intereses, dividendos o servicios deben rendir declaraciones informativas no más tarde del 28 de febrero. Si el 28 cae en fin de semana o feriado → próximo día laborable. Radicación electrónica a través de SURI. Incluye: 480.6A (no sujeto a retención), 480.6B (sujeto a retención), 480.6C (no residentes), 480.6SP (servicios), 480.7E (publicidad, seguros, telecom).",
+    "notes": "Todas las personas que realicen pagos por rentas, compensaciones, intereses, dividendos o servicios deben rendir declaraciones informativas no más tarde del 28 de febrero. Si el 28 cae en fin de semana o feriado → próximo día laborable. Radicación electrónica a través de SURI. Incluye 480.6A, 480.6B y 480.6SP. Consulta por separado la fecha de la 480.6C y la 480.7E.",
     "requiresReview": false,
     "month": 2,
     "day": 28
   },
   {
     "id": "480-6b-1-annual-reconciliation-withholding-on-services",
-    "sourceKey": "480.6B.1 — Annual Reconciliation Withholding on Services",
-    "title": "480.6B.1 — Annual Reconciliation Withholding on Services",
+    "sourceKey": "480.6B.1 — Reconciliación Anual de Otros Ingresos Sujetos a Retención",
+    "title": "480.6B.1 — Reconciliación Anual de Otros Ingresos Sujetos a Retención",
     "agency": "Hacienda PR",
     "appliesTo": [
       "Patronal"
@@ -1045,7 +1046,7 @@
     "sourceConfirmed": true,
     "sourceStatus": "confirmed",
     "dueRuleText": "28 de febrero",
-    "notes": "Estado de Reconciliación Anual de Retención sobre Pagos por Servicios Rendidos. Resume los pagos y retenciones del 10% del año calendario anterior. Vence el último día de febrero. Si cae en fin de semana o feriado → próximo día laborable. Radicación electrónica a través de SURI.",
+    "notes": "Estado de Reconciliación Anual de Otros Ingresos Sujetos a Retención. Vence el último día de febrero. Si cae en fin de semana o feriado → próximo día laborable. Radicación electrónica a través de SURI.",
     "requiresReview": false,
     "month": 2,
     "day": 28
@@ -1164,6 +1165,21 @@
     "day": 15
   },
   {
+    "id": "form-480-6c",
+    "sourceKey": "480.6C — Pagos a No Residentes o por Servicios de Fuentes Fuera de PR",
+    "title": "480.6C — Pagos a No Residentes o por Servicios de Fuentes Fuera de PR",
+    "agency": "Hacienda PR",
+    "appliesTo": ["Negocio", "Patronal"],
+    "frequency": "anual",
+    "ruleType": "manual_review",
+    "adjustmentRule": "none",
+    "sourceConfirmed": false,
+    "sourceStatus": "pending_review",
+    "dueRuleText": "Consulta el boletín del año contributivo correspondiente.",
+    "notes": "No se presume una fecha de radicación para años sin boletín verificado.",
+    "requiresReview": true
+  },
+  {
     "id": "480-30-annual-return-withholding-non-residents",
     "sourceKey": "480.30 — Annual Return Withholding Non-Residents",
     "title": "480.30 — Annual Return Withholding Non-Residents",
@@ -1204,8 +1220,8 @@
   },
   {
     "id": "informe-anual-de-corporacion-llc-annual-report",
-    "sourceKey": "Informe Anual de Corporación / LLC Annual Report",
-    "title": "Informe Anual de Corporación / LLC Annual Report",
+    "sourceKey": "Derecho anual de LLCs",
+    "title": "Derecho anual de LLCs",
     "agency": "Dpto. de Estado PR",
     "appliesTo": [
       "Negocio"
@@ -1216,7 +1232,7 @@
     "sourceConfirmed": true,
     "sourceStatus": "confirmed",
     "dueRuleText": "15 de abril",
-    "notes": "Corporaciones y LLCs deben radicar su informe anual ante el Departamento de Estado de PR. Coincide con la fecha de planilla de ingresos. Regla fin de semana aplica. Penalidad por no radicar: $500 + posible disolución involuntaria. Radicación electrónica. Costo: $150.",
+    "notes": "Las LLC no radican informe anual ante Estado; su obligación es el pago del derecho anual. Desde 2025 no se exige el informe anual de corporaciones domésticas y foráneas; el cargo anual corporativo sigue vigente (Ley 65-2025, arts. 26–28). Verifica el cargo y vencimiento corporativo con el Registro.",
     "requiresReview": false,
     "month": 4,
     "day": 15
@@ -1249,16 +1265,13 @@
       "Negocio"
     ],
     "frequency": "anual",
-    "ruleType": "relative_to_date",
-    "adjustmentRule": "next_business_day_if_weekend",
+    "ruleType": "manual_review",
+    "adjustmentRule": "none",
     "sourceConfirmed": false,
     "sourceStatus": "pending_review",
-    "dueRuleText": "15 de junio | + 5 días laborables",
-    "notes": "Para empresas bajo decretos del Código de Incentivos (Act 60, Act 14, leyes anteriores). Vence 5 días laborables después del 15 de junio de cada año fiscal. Prórroga automática ampliada a 8 meses. Antes se radicaba ante el DDEC; desde 2025 se radica ante Hacienda como parte de la Planilla PR.",
-    "requiresReview": true,
-    "baseMonth": 6,
-    "baseDay": 15,
-    "businessDaysAfter": 5
+    "dueRuleText": "Según el año, la planilla y los términos del decreto",
+    "notes": "La DA 26-01 / OA DDEC 2026-01 pospuso la integración con la planilla hasta el año contributivo 2026. Para 2025, correspondía radicar ante DDEC conforme al decreto. Confirma la guía vigente y la fecha aplicable al contribuyente.",
+    "requiresReview": true
   },
   {
     "id": "planilla-exempt-corporation-org-exenta",
@@ -1371,7 +1384,7 @@
     "sourceConfirmed": true,
     "sourceStatus": "confirmed",
     "dueRuleText": "15 nov – 15 dic",
-    "notes": "Patronos de empresa privada deben pagar el bono entre el 15 de noviembre y el 15 de diciembre. Monto: 6% del salario (hasta $600) para patronos con más de 15 empleados; 3% (hasta $300) para 15 o menos. Para exención por pérdidas: solicitud al DTRH a más tardar el 1ro de diciembre. Penalidad por pago tardío: 50% adicional dentro de 6 meses; 100% adicional después de 6 meses.",
+    "notes": "El período ordinario de pago es del 15 de noviembre al 15 de diciembre. Las reglas de elegibilidad y cuantía varían. Para 2026, DTRH publicó el 30 de noviembre como fecha límite para solicitar exención. Verifica el aviso del año aplicable.",
     "requiresReview": false,
     "startMonth": 11,
     "startDay": 15,
@@ -1450,6 +1463,23 @@
   }
 ];
 
+  // Filing year 2027 applies to tax year 2026. Do not reuse these dates for other years.
+  // Hacienda BI RI 26-06. W-2PR / W-3 (PR) SSA filing: IRS 2026 instructions.
+  const filingDates2027 = {
+    "w-2-pr-499r-2-and-w-3-pr-comprobantes-de-retencion": { dates: [[2, 1]], notes: "Radicación del W-2PR en SURI y del W-2PR / W-3 (PR) ante la SSA. Verifica por separado las reglas de entrega al empleado." },
+    "499-r-3-annual-reconciliation-income-tax-withheld": { dates: [[2, 1]] },
+    "form-480-7a-mortgage-interest-informative": { dates: [[2, 1]] },
+    "form-480-7d-automobile-lease-payments": { dates: [[2, 1]] },
+    "declaraciones-informativas": { dates: [[3, 1]], title: "Informativas 480.6A, 480.6B, 480.6D, 480.6G, 480.6SP, 480.7F y 480.7G", notes: "Radicación electrónica en SURI. Para 480.6C y 480.7E, consulta sus fechas por separado." },
+    "480-6b-1-annual-reconciliation-withholding-on-services": { dates: [[3, 1]], notes: "Reconciliación anual de otros ingresos sujetos a retención. Radicación electrónica en SURI." },
+    "form-480-6sp-2-annual-reconciliation-services-rendered": { dates: [[3, 1]], notes: "Reconciliación anual de servicios prestados. Radicación electrónica en SURI." },
+    "form-480-6c": { dates: [[4, 15]], notes: "Radicación electrónica en SURI." },
+    "480-30-annual-return-withholding-non-residents": { dates: [[4, 15]] },
+    "form-480-5-summary-of-informative-returns": { dates: [[2, 1], [3, 1], [4, 15], [11, 30]], conditional: true, notes: "La fecha depende de la informativa correspondiente." },
+    "form-480-7b-1-480-7c-1-reconciliation-ira-and-retirement-plans": { dates: [[3, 1], [11, 30]], conditional: true, notes: "La fecha depende del tipo de información reportada." },
+    "forms-480-7-480-7b-480-7c-ira-educational-and-retirement": { dates: [[3, 1], [11, 30]], conditional: true, title: "Informativas 480.7, 480.7B, 480.7C y 480.7H", notes: "La fecha depende del tipo de información reportada." },
+  };
+
   function validateCalendarRulesCompleteness(sourceChecklist, rules){
     const sourceCounts = sourceChecklist.reduce(function(map, item){ map[item] = (map[item] || 0) + 1; return map; }, {});
     const loadedCounts = rules.reduce(function(map, rule){ map[rule.sourceKey] = (map[rule.sourceKey] || 0) + 1; return map; }, {});
@@ -1482,6 +1512,7 @@
   window.SL_TAX_CALENDAR_PR = {
     sourceObligationChecklist: sourceObligationChecklist,
     taxCalendarRules: taxCalendarRules,
+    filingDatesByYear: { 2027: filingDates2027 },
     validateCalendarRulesCompleteness: validateCalendarRulesCompleteness,
   };
 })();

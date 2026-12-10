@@ -349,6 +349,7 @@
 
     const calendarData = window.SL_TAX_CALENDAR_PR || {};
     const taxCalendarRules = calendarData.taxCalendarRules || [];
+    const filingDatesByYear = calendarData.filingDatesByYear || {};
     const sourceObligationChecklist = calendarData.sourceObligationChecklist || [];
     const validateCalendarRulesCompleteness = calendarData.validateCalendarRulesCompleteness || function(){
       return { sourceCount: 0, loadedCount: 0, missingCount: 0, duplicateCount: 0, requiresReviewCount: 0, confirmedSourceCount: 0, pendingSourceCount: 0, missing: [], duplicates: [] };
@@ -424,7 +425,11 @@
 
     function buildEvent(rule, year, month, day, options) {
       const rawDate = new Date(year, month - 1, day);
-      const dueDate = adjustDueDate(rawDate, rule.adjustmentRule);
+      // IVU: the ordinary next workday for March 20, 2027 is itself a PR holiday.
+      // Hacienda SC 2915 filing guide and OATRH ME 12-2026. Do not apply to federal rules.
+      const dueDate = rule.id === 'ivu-impuesto-sobre-ventas-y-uso' && year === 2027 && month === 3
+        ? new Date(2027, 2, 23)
+        : adjustDueDate(rawDate, rule.adjustmentRule);
       return Object.assign({
         id: rule.id + '-' + year + '-' + month + '-' + day,
         obligationId: rule.id,
@@ -444,8 +449,39 @@
       }, options || {});
     }
 
+    function annualFilingRule(rule, year) {
+      const overrides = filingDatesByYear[year];
+      const official = overrides && overrides[rule.id];
+      if (!official) return null;
+      const dates = official.dates.map(function(date){
+        return new Intl.DateTimeFormat(getCurrentLang() === 'en' ? 'en-US' : 'es-PR', {
+          month: 'long', day: 'numeric',
+        }).format(new Date(year, date[0] - 1, date[1]));
+      });
+      const conditional = official.conditional
+        ? (getCurrentLang() === 'en' ? ', as applicable' : ', según aplique') : '';
+      return Object.assign({}, rule, {
+        title: official.title || rule.title,
+        adjustmentRule: 'none',
+        dueRuleText: dates.join(' / ') + ' (' + year + ')' + conditional,
+        notes: official.notes || (getCurrentLang() === 'en'
+          ? 'Filing date for tax year 2026 per Hacienda BI RI 26-06.'
+          : 'Fecha de radicación del año contributivo 2026 según Hacienda BI RI 26-06.'),
+        sourceConfirmed: true,
+        sourceStatus: 'confirmed',
+        requiresReview: !!official.conditional,
+        officialDates: official.dates,
+      });
+    }
+
     function generateEventsForYear(year, rules) {
       return rules.flatMap(function(rule){
+        const annual = annualFilingRule(rule, year);
+        if (annual) {
+          return annual.officialDates.map(function(date){
+            return buildEvent(annual, year, date[0], date[1]);
+          });
+        }
         if (rule.ruleType === 'fixed_day_monthly') {
           return Array.from({ length: 12 }, function(_, monthIndex){
             return buildEvent(rule, year, monthIndex + 1, rule.day);
@@ -579,7 +615,9 @@
     }
 
     function getFilteredRules() {
-      return taxCalendarRules.filter(function(rule){ return ruleMatchesFilter(rule, state.activeFilter); });
+      return taxCalendarRules
+        .map(function(rule){ return annualFilingRule(rule, state.viewDate.getFullYear()) || rule; })
+        .filter(function(rule){ return ruleMatchesFilter(rule, state.activeFilter); });
     }
 
     function getFilteredEvents() {
