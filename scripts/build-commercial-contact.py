@@ -66,10 +66,16 @@ def build(path, raw):
         attrs = {k: unescape(d or s) for k,d,s in ATTR.findall(clean)}
         href, class_name = attrs.get('href',''), attrs.get('class','')
         text = words(inner)
-        # Editorial Home actions pin their specific service; only Contacto
+        # Authored Home and closing-guide CTAs pin their service; only Contacto
         # fallbacks may use these author-controlled, closed-set annotations.
         pinned = attrs.get('data-sl-contact-authored')
-        if path != 'index.html' or not CONTACT.match(href) or pinned not in ('general','monthly','tax','late'):
+        is_close_article = (
+            re.fullmatch(r'blog/(?:en/)?cierre-contable-negocios-puerto-rico-2026/index\.html', path)
+            and attrs.get('data-track-label') == 'evaluacion_cierre'
+            and attrs.get('data-track-section') in ('blog_sidebar', 'blog_article')
+            and pinned == 'monthly'
+        )
+        if (path != 'index.html' and not is_close_article) or not CONTACT.match(href) or pinned not in ('general','monthly','tax','late'):
             pinned = None
         authored = '<a' + clean + '>' + inner + '</a>'
         home_catchup = (path == 'index.html' and href == '/clientes-atrasados/' and
