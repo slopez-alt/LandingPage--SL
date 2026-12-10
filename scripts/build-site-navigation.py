@@ -102,7 +102,7 @@ def update(path, raw):
     raw = raw[:header.start()]+new_header+raw[header.end():]
     if NAV_STYLE not in raw:
         raw = raw.replace('</head>', f'{NAV_STYLE}\n</head>',1)
-    raw = SCRIPT.sub('/assets/js/main.min.js?v=nav-contact-01',raw)
+    raw = SCRIPT.sub('/assets/js/main.min.js?v=universal-contact-02',raw)
 
     if 'class="sl-whatsapp-row"' not in raw:
         for found in ANCHOR.finditer(raw):

@@ -1358,8 +1358,8 @@
     // router actually opens it, never for simply opening the chooser.
     document.addEventListener('sl:contact-method', function(event){
       var selected = event.detail || {};
-      var methodEvents = { email:'email_click', whatsapp:'whatsapp_click', form:'contact_form_open' };
-      var methods = ['email','whatsapp','form'];
+      var methodEvents = { email:'email_click', whatsapp:'whatsapp_click', phone:'phone_click', form:'contact_form_open' };
+      var methods = ['email','whatsapp','phone','form'];
       var intents = ['general','monthly','tax','late'];
       var locations = ['navigation','hero','service_card','final_cta','pricing','sidebar',
         'article_cta','contact_details','footer','unclassified'];

@@ -1,21 +1,19 @@
-# Enrutamiento de contacto comercial
+# Selector universal de contacto comercial
 
-## Qué cambia
+## Comportamiento
 
-Los llamados comerciales de evaluación o consulta se distinguen de los enlaces de navegación. En un teléfono reconocido abren un borrador de WhatsApp; en una computadora reconocida, uno de correo. Una tableta, un dispositivo híbrido o un perfil ambiguo ve un selector bilingüe. Un navegador de escritorio en una ventana estrecha no se clasifica como teléfono solo por su tamaño. El selector también se puede abrir por «Otro medio de contacto». En el encabezado no se duplica el control: el enlace directo **Contacto** permanece inmediatamente disponible en la navegación.
+Los 178 CTA comerciales de 53 documentos abren el mismo selector sin lanzar una aplicación automáticamente. Se eliminó «Otro medio de contacto» junto a esos CTA: todas las opciones quedan en un solo lugar. Los enlaces explícitos de correo, WhatsApp y teléfono, el enlace normal a Contacto, las herramientas y la navegación informativa siguen funcionando directamente. Los enlaces alternativos originales de los CTA se conservan cuando no hay JavaScript.
 
-Los borradores en español e inglés utilizan únicamente textos preescritos según la intención del enlace: general, contabilidad mensual, preparación de planillas y obligaciones atrasadas. No incorporan nombres, campos, direcciones, documentos, valores de herramientas o parámetros de la URL. Abrir un borrador no envía el mensaje. Los enlaces que nombran WhatsApp, correo, teléfono o formulario de manera explícita siguen abriendo ese canal; no se adaptan menús, contenido informativo, descargas ni herramientas. En Inicio, «Ponerme al día» es la excepción explícita: activa contacto por atrasos, pero conserva su enlace a Clientes atrasados sin JavaScript. «Ver casos de atrasos» sigue siendo informativo.
+El selector ofrece WhatsApp, correo, llamada y formulario en español e inglés. En teléfonos reconocidos se sugiere WhatsApp; en computadoras reconocidas, correo. Tabletas, híbridos y dispositivos ambiguos no tienen un canal resaltado. La sugerencia solo cambia la presentación. El número está visible, se puede seleccionar y tiene opción de copia. El formulario se ofrece al final; el iframe, los campos, integración y configuración de Tally no cambiaron.
 
-El formulario se mantiene como alternativa en el selector. Contacto muestra primero las rutas de correo y WhatsApp. El iframe, la URL, los campos, la configuración y la lógica de recepción de Tally se conservan sin modificación.
+Correo y WhatsApp preparan un borrador con texto fijo para la intención general, contabilidad mensual, planillas u obligaciones atrasadas. No incluyen datos ingresados en formularios, valores de calculadoras, parámetros de la URL ni documentos. Abrir el selector, copiar el número o abrir un borrador no envía ningún mensaje.
 
-## Medición
+En móvil el panel se ancla al borde inferior; en escritorio se centra. Escape, el botón Cerrar y tocar fuera cierran el selector. Se devuelve el foco al CTA original y se respeta la preferencia de movimiento reducido.
 
-Al abrir un canal adaptado, la página entrega **un** evento a la implementación de Analytics existente: `email_click`, `whatsapp_click` o `contact_form_open`. Se incluyen método, posición normalizada, intención solicitada y la intención de la página que ya existía. No se registran el texto del borrador, su destinatario o datos de la URL que sigan al signo de interrogación. El selector abierto sin elegir no se registra como un canal elegido. Un clic no representa un envío, y elegir el formulario no representa una radicación. Los eventos históricos de navegación, del CTA original y la clasificación de las opciones explícitas de Planillas siguen intactos.
+## Medición y pruebas
 
-## Alcance, mantenimiento y pruebas
+El selector reutiliza `email_click`, `whatsapp_click`, `phone_click` y `contact_form_open` para la opción elegida, sin cambiar la configuración de Analytics. Abrir el selector no registra un evento adicional en Analytics. `phone_click` solo indica que se pulsó el enlace telefónico; no prueba que el dispositivo haya iniciado o conectado una llamada. Las señales del CTA original y las categorías de los enlaces explícitos de Planillas permanecen intactas. Véase la [propuesta de medición](contacto-medicion-propuesta.md), que no activa cambios en la configuración.
 
-- Inventario inicial: 178 CTA comerciales en 53 documentos. Contacto es el documento adicional con los accesos directos, sin cambiar su formulario.
-- Regenera los atributos y opciones desde el HTML con `python3 scripts/build-commercial-contact.py`. `--check` detecta archivos que requieren regeneración. Para una nueva página estática corre también el generador de navegación antes. Los nombres de sección y solicitudes salen de listas predefinidas.
-- Pruebas en Chrome y WebKit mediante Playwright, con perfiles de escritorio, iPhone, iPadOS, híbrido y desconocido. Incluyen ambos idiomas, apertura y cierre por teclado, CTA expresamente exceptuados, enlaces sin JavaScript y conteo de eventos interceptados. No se invocó ningún cliente de correo ni se envió WhatsApp o Tally. WebKit no valida una prueba en un iPhone físico.
-- El HTML original sigue vinculando a Contacto si el script no está disponible. Un usuario puede usar el método alternativo aun si no tiene instaladas las aplicaciones preferidas.
-- No se añade un proveedor ni una dependencia. **Costo adicional: $0.**
+Regenera los atributos y versiones de los archivos con `python3 scripts/build-commercial-contact.py` después del generador de navegación. `--check` detecta divergencias. Los tests verifican enlace real, navegación sin JavaScript, una sola señal de canal, elección por dispositivo, teclado y copia con perfiles simulados en Chrome y WebKit, sin contactar servicios externos. WebKit automatizado no sustituye una prueba en Safari nativo.
+
+Sin servicios, dependencias ni costo adicional.

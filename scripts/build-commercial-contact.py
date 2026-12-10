@@ -2,7 +2,7 @@
 """Mark authored conversion links; never infer a service from visitor input."""
 import argparse
 from collections import Counter
-from html import escape, unescape
+from html import unescape
 from pathlib import Path
 import re
 import subprocess
@@ -13,8 +13,8 @@ A = re.compile(r'<a\b((?:[^"\'<>]|"[^"]*"|\'[^\']*\')*)>(.*?)</a>', re.S)
 ATTR = re.compile(r'''([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')''')
 SAVED = re.compile(r' data-sl-contact(?:-location)?="[^"]*"')
 ALT = re.compile(r'(<span class="sl-contact-alternative-wrap"> \()?<a class="sl-contact-alternative(?: sl-contact-alternative-inline)?" href="/contacto/" data-sl-contact="choose" [^>]+>[^<]+</a>(\)</span>)?')
-CSS = '<link rel="stylesheet" href="/assets/css/contact-routing.css?v=1">'
-JS = '<script defer src="/assets/js/contact-routing.js?v=1"></script>'
+CSS = '<link rel="stylesheet" href="/assets/css/contact-routing.css?v=2">'
+JS = '<script defer src="/assets/js/contact-routing.js?v=2"></script>'
 CONTACT = re.compile(r'^(?:https://accountingsl\.com)?/contacto/?(?:#solicitud)?$')
 CTA_TEXT = re.compile(
     r'evalu(?:ar|a|acion|ate|ation)|cumplimiento|compliance|consulta|consultation|'
@@ -52,11 +52,12 @@ def group(path, label, section):
     return 'general'
 
 def build(path, raw):
-    english = bool(re.search(r'<html\s+lang="en(?:-[^"]+)?"', raw))
     if not re.search(r'/assets/js/main\.min\.js', raw):
         return raw, Counter()
     # Re-render generated siblings without changing authored anchor text or destinations.
-    base = ALT.sub('', raw).replace('<link rel="stylesheet" href="/assets/css/contact-routing.css">', CSS)
+    base = ALT.sub('', raw)
+    base = re.sub(r'<link rel="stylesheet" href="/assets/css/contact-routing\.css(?:\?v=\d+)?">', CSS, base)
+    base = re.sub(r'<script defer src="/assets/js/contact-routing\.js(?:\?v=\d+)?"></script>', JS, base)
     labels = Counter()
     first_header_end = base.find('</header>')
     def anchor(m):
@@ -87,19 +88,9 @@ def build(path, raw):
             else: loc='unclassified'
         intent = group(path,label,section)
         labels[intent] += 1
-        marked = '<a' + clean + f' data-sl-contact="{intent}" data-sl-contact-location="{loc}">' + inner + '</a>'
-        # The header already exposes the plain, concurrent Contacto navigation.
-        if is_header:
-            return marked
-        # Within a paragraph, preserve the reading flow; elsewhere use a discrete sibling.
-        paragraph = base.rfind('<p',0,order) > base.rfind('</p>',0,order)
-        inline = paragraph and 'btn' not in class_name.split()
-        modifier = ' sl-contact-alternative-inline' if inline else ''
-        label = 'Other ways to contact us' if english else 'Otro medio de contacto'
-        langattr = f' data-en="{escape("Other ways to contact us")}"'
-        extra = (f'<a class="sl-contact-alternative{modifier}" href="/contacto/" data-sl-contact="choose" '
-                 f'data-sl-contact-intent="{intent}" data-sl-contact-location="{loc}"{langattr}>{label}</a>')
-        return marked + ('<span class="sl-contact-alternative-wrap"> (' + extra + ')</span>' if inline else extra)
+        # This authored CTA is the launch point; no repeated alternative link
+        # is needed, because the selector always exposes all four channels.
+        return '<a' + clean + f' data-sl-contact="{intent}" data-sl-contact-location="{loc}">' + inner + '</a>'
 
     result=A.sub(anchor,base)
     direct_page=path=='contacto/index.html'
