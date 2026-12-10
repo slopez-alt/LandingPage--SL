@@ -8,7 +8,7 @@ const { chromium, webkit } = require('playwright');
 
 const origin = process.env.SL_ORIGIN || 'http://127.0.0.1:4185';
 const probe = process.env.SL_VERIFY || '1';
-const groups = (process.env.SL_GROUPS || 'calendar,agenda,ics,landing,blog,promo,menu,links').split(',');
+const groups = (process.env.SL_GROUPS || 'calendar,agenda,ics,prefs,landing,blog,promo,menu,links').split(',');
 const calendar = '/herramientas/calendario-contributivo-pr/';
 const planillas = '/planillas-puerto-rico/';
 
@@ -112,6 +112,7 @@ async function run() {
         console.log('PASS calendar/agenda at width',width);
       }
       if (groups.includes('ics')) {
+        if (page.url().startsWith(origin)) await page.evaluate(()=>localStorage.removeItem('sl_tax_calendar_display_v1'));
         await get(calendar);
         await page.locator('#calendarMonthGrid [data-calendar-day="2027-7-20"]').click();
         async function readDownload(button) {
@@ -130,6 +131,27 @@ async function run() {
         const summaries = [...bulk.data.replace(/\r\n /g,'').matchAll(/^SUMMARY:(.*)$/gm)];
         assert.ok(summaries.length > 1 && summaries.every(x=>x[1].includes('Hacienda PR')));
         console.log('PASS individual and monthly filtered ICS at width',width);
+      }
+      if (groups.includes('prefs')) {
+        await get(calendar);
+        await page.locator('#calendarAgency').selectOption('Hacienda PR');
+        await page.locator('#calendarTaxpayer').selectOption('Negocio');
+        await view('agenda');
+        await page.locator('[data-agenda-range="year"]').click();
+        const stored = await page.evaluate(()=>JSON.parse(localStorage.getItem('sl_tax_calendar_display_v1')));
+        assert.deepEqual(stored,{agency:'Hacienda PR',taxpayer:'Negocio',range:'year',view:small?'agenda':'calendar'});
+        await get(calendar);
+        assert.equal(await page.locator('#calendarAgency').inputValue(),'Hacienda PR');
+        assert.equal(await page.locator('#calendarTaxpayer').inputValue(),'Negocio');
+        assert.equal(await page.locator('[data-agenda-range="year"]').getAttribute('aria-pressed'),'true');
+        const expected = await page.locator('#deadlineList .deadline-card').allTextContents();
+        assert.ok(expected.length > 0 && expected.every(x=>x.includes('Hacienda PR') && x.includes('Negocio')));
+        await page.evaluate(()=>localStorage.setItem('sl_tax_calendar_display_v1','{"view":"unsupported","taxpayer":"unsupported","agency":"unsupported","range":"unsupported"}'));
+        await get(calendar);
+        assert.equal(await page.locator('#calendarAgency').inputValue(),'all');
+        assert.equal(await page.locator('[data-agenda-range="7"]').getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('[data-tax-calendar]').getAttribute('data-calendar-view'),'calendar');
+        console.log('PASS allowlisted display preferences and fallback at width',width);
       }
       if (groups.includes('analytics') || groups.includes('landing')) {
         await get(planillas);

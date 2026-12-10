@@ -423,6 +423,41 @@
       exportDayEvents: [],
     };
 
+    // Persist only the four display choices, never dates, form data or identifiers.
+    const preferenceKey = 'sl_tax_calendar_display_v1';
+    const valuesIn = select => Array.from(select.options, option => option.value);
+    const options = {
+      taxpayer: valuesIn(els.taxpayer),
+      agency: valuesIn(els.agency),
+      range: Array.from(els.rangeButtons, button => button.getAttribute('data-agenda-range')),
+      view: ['calendar','agenda'],
+    };
+    let viewPreference = 'calendar';
+    try {
+      const saved = JSON.parse(localStorage.getItem(preferenceKey) || '{}') || {};
+      if (options.taxpayer.includes(saved.taxpayer)) state.taxpayer = saved.taxpayer;
+      if (options.agency.includes(saved.agency)) state.agency = saved.agency;
+      if (options.range.includes(saved.range)) state.agendaRange = saved.range;
+      if (options.view.includes(saved.view)) viewPreference = saved.view;
+    } catch(e) {}
+    els.taxpayer.value = state.taxpayer;
+    els.agency.value = state.agency;
+    function markAgendaRange() {
+      els.rangeButtons.forEach(function(btn){
+        const active = btn.getAttribute('data-agenda-range') === state.agendaRange;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+    markAgendaRange();
+    function saveDisplayPreferences() {
+      try {
+        localStorage.setItem(preferenceKey, JSON.stringify({
+          taxpayer: state.taxpayer, agency: state.agency, range: state.agendaRange, view: viewPreference,
+        }));
+      } catch(e) {}
+    }
+
     function getCurrentLang(){
       return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
     }
@@ -909,6 +944,7 @@
       select.addEventListener('change', function(){
         state.taxpayer = els.taxpayer.value;
         state.agency = els.agency.value;
+        saveDisplayPreferences();
         renderCalendar();
       });
     });
@@ -929,17 +965,19 @@
       }
     }
     els.views.forEach(function(button){
-      button.addEventListener('click', function(){ setCalendarView(button.getAttribute('data-calendar-view-button')); });
+      button.addEventListener('click', function(){
+        viewPreference = button.getAttribute('data-calendar-view-button');
+        setCalendarView(viewPreference);
+        saveDisplayPreferences();
+      });
     });
     window.addEventListener('hashchange', revealCalendarAnchor);
 
     els.rangeButtons.forEach(function(button){
       button.addEventListener('click', function(){
         state.agendaRange = button.getAttribute('data-agenda-range');
-        els.rangeButtons.forEach(function(btn){
-          btn.classList.toggle('active', btn === button);
-          btn.setAttribute('aria-pressed', String(btn === button));
-        });
+        markAgendaRange();
+        saveDisplayPreferences();
         renderCalendar();
       });
     });
@@ -993,6 +1031,7 @@
     });
 
     state.selectedDayKey = state.today.getFullYear() + '-' + (state.today.getMonth() + 1) + '-' + state.today.getDate();
+    setCalendarView(viewPreference);
     revealCalendarAnchor();
     document.addEventListener('sl:langchange', renderCalendar);
     renderCalendar();
