@@ -54,3 +54,13 @@ SL_WIDTHS=390,768,1440 SL_GROUPS=calendar,agenda,ics,prefs \
 `SL_ENGINE=webkit` permite repetir el recorrido con el WebKit de Playwright, después de instalarlo. No es Safari de iOS/macOS. Con Chrome o Edge instalados, se puede usar `SL_CHANNEL=chrome` o `SL_CHANNEL=msedge`. El recorrido cubre navegación y enfoque, cuadrícula de siete columnas, proporción de escritorio, filtros combinados, movimiento reducido, agenda anual, descargas ICS y su fecha de día completo, preferencias estrictamente visuales y ausencia de desplazamiento horizontal.
 
 Los tests de ICS verifican UTF-8, escape de texto y exclusión de fechas aproximadas o pendientes. El test de sitemap compara fecha editorial, canónica, alternates y enlaces entrantes del conjunto publicado. Las pruebas no necesitan instalar una PWA, modificar GitHub Actions ni enviar datos a servicios externos.
+
+## Sistema de diseño global (asignación 01)
+
+Con el mismo servidor y Playwright del recorrido anterior:
+
+```sh
+NODE_PATH="$TEST_DEPS/node_modules" node _tests/design-system-browser.cjs
+```
+
+Verifica el ancho y enfoque en Inicio, Calendario, Servicios, Planillas y Contacto a 390 y 1440 px, así como la cuadrícula del calendario y la iconografía funcional. Para generar PNG, pasa un directorio existente en `SL_SCREENSHOTS`; usa `SL_DESIGN_BASELINE=1` solo si pruebas el sitio anterior a la asignación. `SL_ORIGIN` y `SL_CHROMIUM` se pueden ajustar al entorno.
