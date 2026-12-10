@@ -3,19 +3,24 @@
 const assert = require('node:assert/strict');
 const { execFile } = require('node:child_process');
 const exec = require('node:util').promisify(execFile);
-const { chromium } = require('playwright');
+const fs = require('node:fs/promises');
+const { chromium, webkit } = require('playwright');
 
 const origin = process.env.SL_ORIGIN || 'http://127.0.0.1:4185';
 const probe = process.env.SL_VERIFY || '1';
-const groups = (process.env.SL_GROUPS || 'calendar,agenda,landing,blog,promo,menu,links').split(',');
+const groups = (process.env.SL_GROUPS || 'calendar,agenda,ics,landing,blog,promo,menu,links').split(',');
 const calendar = '/herramientas/calendario-contributivo-pr/';
 const planillas = '/planillas-puerto-rico/';
 
 async function run() {
-  const launch = { args: ['--no-sandbox'] };
-  if (process.env.SL_CHROMIUM_MODULE) launch.executablePath = await require(process.env.SL_CHROMIUM_MODULE).executablePath();
-  else if (process.env.SL_CHROMIUM) launch.executablePath = process.env.SL_CHROMIUM;
-  const browser = await chromium.launch(launch);
+  const engine = process.env.SL_ENGINE === 'webkit' ? webkit : chromium;
+  const launch = engine === chromium ? { args: ['--no-sandbox'] } : {};
+  if (engine === chromium) {
+    if (process.env.SL_CHANNEL) launch.channel = process.env.SL_CHANNEL;
+    else if (process.env.SL_CHROMIUM_MODULE) launch.executablePath = await require(process.env.SL_CHROMIUM_MODULE).executablePath();
+    else if (process.env.SL_CHROMIUM) launch.executablePath = process.env.SL_CHROMIUM;
+  }
+  const browser = await engine.launch(launch);
   try {
     for (const width of (process.env.SL_WIDTHS || "390,1440").split(",").map(Number)) {
       const page = await browser.newPage({viewport:{width,height:850}, timezoneId:'America/Puerto_Rico'});
@@ -105,6 +110,26 @@ async function run() {
           assert.ok(annual.length > 10 && annual.every(x=>x.includes('2028')));
         }
         console.log('PASS calendar/agenda at width',width);
+      }
+      if (groups.includes('ics')) {
+        await get(calendar);
+        await page.locator('#calendarMonthGrid [data-calendar-day="2027-7-20"]').click();
+        async function readDownload(button) {
+          const [d] = await Promise.all([page.waitForEvent('download'),button.click()]);
+          return { name:d.suggestedFilename(), data:await fs.readFile(await d.path(),'utf8') };
+        }
+        const single = await readDownload(page.locator('.calendar-ics-single').first());
+        assert.match(single.name,/\.ics$/);
+        assert.equal((single.data.match(/BEGIN:VEVENT/g)||[]).length,1);
+        assert.match(single.data,/DTSTART;VALUE=DATE:20270720/);
+        await page.locator('#calendarAgency').selectOption('Hacienda PR');
+        const bulk = await readDownload(page.locator('#calendarExportMonth'));
+        assert.equal(bulk.name,'sl-accounting-2027-07.ics');
+        assert.ok((bulk.data.match(/BEGIN:VEVENT/g)||[]).length > 1);
+        assert.ok([...bulk.data.matchAll(/DTSTART;VALUE=DATE:(\d+)/g)].every(x=>/^202707/.test(x[1])));
+        const summaries = [...bulk.data.replace(/\r\n /g,'').matchAll(/^SUMMARY:(.*)$/gm)];
+        assert.ok(summaries.length > 1 && summaries.every(x=>x[1].includes('Hacienda PR')));
+        console.log('PASS individual and monthly filtered ICS at width',width);
       }
       if (groups.includes('analytics') || groups.includes('landing')) {
         await get(planillas);

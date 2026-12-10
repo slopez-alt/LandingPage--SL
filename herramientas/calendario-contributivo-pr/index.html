@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/geist-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/css/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/styles.min.css"></noscript>
-<link rel="stylesheet" href="/assets/css/tax-calendar-ui.css?v=1">
+<link rel="stylesheet" href="/assets/css/tax-calendar-ui.css?v=2">
 <style>
   /* CSS crítico inline para renderizado inmediato sin FOUC */
   *,*::before,*::after{box-sizing:border-box}
@@ -243,6 +243,14 @@
         <div class="deadline-list" id="deadlineList" tabindex="0" role="region" aria-label="Lista de vencimientos / Deadline list"></div>
       </aside>
     </div>
+    <section class="calendar-export" aria-labelledby="calendarExportHeading">
+      <div>
+        <h2 id="calendarExportHeading" data-en="Add to your calendar">Añade los vencimientos a tu calendario</h2>
+        <p data-en="Import the .ics file into Apple Calendar, Google Calendar or Outlook. Only dates marked as confirmed are included; downloads do not update automatically.">Importa el archivo .ics en Apple Calendar, Google Calendar u Outlook. Solo se incluyen fechas marcadas como confirmadas; el archivo descargado no se actualiza automáticamente.</p>
+        <small id="calendarExportCount" aria-live="polite"></small>
+      </div>
+      <button type="button" id="calendarExportMonth" disabled data-en="Download displayed month (.ics)">Descargar mes visible (.ics)</button>
+    </section>
   </div>
 </section>
 
@@ -424,6 +432,7 @@
 
 
 <script src="/assets/js/tax-calendar-pr-rules.min.js?v=2027-04"></script>
-<script defer src="/assets/js/main.min.js?v=2027-10"></script>
+<script defer src="/assets/js/tax-calendar-ics.js?v=1"></script>
+<script defer src="/assets/js/main.min.js?v=2027-11"></script>
 </body>
 </html>

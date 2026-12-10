@@ -374,6 +374,7 @@
     if (!root) return;
 
     const calendarData = window.SL_TAX_CALENDAR_PR || {};
+    const ics = window.SL_TAX_CALENDAR_ICS;
     const taxCalendarRules = calendarData.taxCalendarRules || [];
     const filingDatesByYear = calendarData.filingDatesByYear || {};
     const sourceObligationChecklist = calendarData.sourceObligationChecklist || [];
@@ -394,6 +395,8 @@
       monthLabel: document.getElementById('calendarMonthLabel'),
       monthGrid: document.getElementById('calendarMonthGrid'),
       dayDetail: document.getElementById('calendarDayDetail'),
+      exportMonth: document.getElementById('calendarExportMonth'),
+      exportCount: document.getElementById('calendarExportCount'),
       deadlineList: document.getElementById('deadlineList'),
       reviewList: document.getElementById('calendarReviewList'),
       technicalRows: document.getElementById('calendarTechnicalRows'),
@@ -416,6 +419,8 @@
       agendaRange: '7',
       tableSearch: '',
       selectedDayKey: '',
+      exportMonthEvents: [],
+      exportDayEvents: [],
     };
 
     function getCurrentLang(){
@@ -744,6 +749,7 @@
 
     function renderDayDetail(events) {
       if (!els.dayDetail) return;
+      state.exportDayEvents = [];
       if (!state.selectedDayKey) {
         els.dayDetail.hidden = true;
         els.dayDetail.innerHTML = '';
@@ -755,6 +761,7 @@
         return event.dueDate.getFullYear() === parts[0] && event.dueDate.getMonth() === parts[1] - 1 && event.dueDate.getDate() === parts[2];
       });
       els.dayDetail.hidden = false;
+      state.exportDayEvents = dayEvents;
       const empty = getCurrentLang() === 'en'
         ? 'No deadlines for this day and these filters.'
         : 'No hay vencimientos para este día con estos filtros.';
@@ -762,13 +769,19 @@
         '<div><span class="section-tag">' + (getCurrentLang() === 'en' ? 'Day detail' : 'Detalle del día') + '</span><h3>' + formatDate(selectedDate, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</h3></div>' +
         '<button type="button" id="calendarCloseDayDetail">' + (getCurrentLang() === 'en' ? 'Close' : 'Cerrar') + '</button>' +
       '</div>' +
-      (!dayEvents.length ? '<p>' + empty + '</p>' : '<div class="calendar-day-detail-list">' + dayEvents.map(function(event){
+      (!dayEvents.length ? '<p>' + empty + '</p>' : '<div class="calendar-day-detail-list">' + dayEvents.map(function(event, index){
         return '<article class="calendar-day-detail-item">' +
           '<h4>' + labelForEvent(event) + reviewMark(event) + '</h4>' +
           '<div class="deadline-meta"><span>' + event.agency + '</span><span>' + appliesLabel(event) + '</span><span>' + frequencyLabel(event.frequency) + '</span></div>' +
           '<p>' + event.dueRuleText + '</p>' +
+          (ics && ics.isExportable(event) ? '<button type="button" class="calendar-ics-single" data-calendar-export-day-event="' + index + '">' +
+            (getCurrentLang() === 'en' ? 'Download .ics' : 'Descargar .ics') + '</button>' : '') +
         '</article>';
       }).join('') + '</div>');
+      els.dayDetail.querySelectorAll('[data-calendar-export-day-event]').forEach(function(button){
+        const event = dayEvents[Number(button.getAttribute('data-calendar-export-day-event'))];
+        button.setAttribute('aria-label', button.textContent + ': ' + event.title);
+      });
       const close = document.getElementById('calendarCloseDayDetail');
       if (close) {
         close.addEventListener('click', function(){
@@ -863,12 +876,29 @@
       }).join('');
     }
 
+    function renderExport(events) {
+      if (!ics || !els.exportMonth) return;
+      const year = state.viewDate.getFullYear(), month = state.viewDate.getMonth();
+      state.exportMonthEvents = events.filter(function(event){
+        return event.dueDate.getFullYear() === year && event.dueDate.getMonth() === month && ics.isExportable(event);
+      });
+      const count = state.exportMonthEvents.length;
+      els.exportMonth.disabled = !count;
+      if (els.exportCount) {
+        const monthLabel = formatDate(state.viewDate, { month: 'long', year: 'numeric' });
+        els.exportCount.textContent = monthLabel + ' · ' + count + (getCurrentLang() === 'en'
+          ? (count === 1 ? ' confirmed deadline' : ' confirmed deadlines')
+          : (count === 1 ? ' vencimiento confirmado' : ' vencimientos confirmados'));
+      }
+    }
+
     function renderCalendar() {
       const rules = getFilteredRules();
       const events = getFilteredEvents();
       renderDashboard(events, rules);
       renderMonth(events);
       renderAgenda(events);
+      renderExport(events);
       renderReviewList(rules);
       renderTechnicalRows(rules);
       renderValidationStatus();
@@ -927,6 +957,19 @@
         if (!target) return;
         state.selectedDayKey = target.getAttribute('data-calendar-day');
         renderCalendar();
+      });
+    }
+
+    if (ics && els.exportMonth) {
+      els.exportMonth.addEventListener('click', function(){
+        const key = state.viewDate.getFullYear() + '-' + String(state.viewDate.getMonth() + 1).padStart(2, '0');
+        ics.download(state.exportMonthEvents, 'sl-accounting-' + key + '.ics');
+      });
+      els.dayDetail.addEventListener('click', function(e){
+        const button = e.target.closest('[data-calendar-export-day-event]');
+        if (!button) return;
+        const event = state.exportDayEvents[Number(button.getAttribute('data-calendar-export-day-event'))];
+        if (event) ics.download([event], 'sl-accounting-' + state.selectedDayKey + '.ics');
       });
     }
 

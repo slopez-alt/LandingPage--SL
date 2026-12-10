@@ -135,3 +135,22 @@
   .tax-calendar-workspace .deadline-list { overflow: visible; padding-right: 0; }
   .calendar-reference-row { grid-template-columns: minmax(0,1fr); gap: 2px; }
 }
+
+.calendar-export {
+  margin-top: 12px; display:flex; align-items:center; justify-content:space-between; gap:15px;
+  background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+}
+.calendar-export h2 { color:var(--navy); font:400 21px/1.15 var(--serif); margin:0 0 4px; }
+.calendar-export p { color:var(--muted); font-size:13px; line-height:1.5; }
+.calendar-export small { color:var(--gold-deep); font-size:12px; }
+.calendar-export button {
+  min-height:42px; flex:0 0 auto; padding:7px 11px; border:1px solid var(--navy);
+  border-radius:5px; background:var(--navy); color:#fff; font-size:13px; font-weight:500;
+}
+.calendar-export button:disabled { color:var(--muted); background:var(--ivory); border-color:var(--line); }
+.tax-calendar-workspace .calendar-day-detail .calendar-ics-single {
+  min-height:36px; padding:0 6px; margin-top:4px; color:var(--navy); text-decoration:underline;
+}
+@media (max-width: 820px) {
+  .calendar-export { align-items:flex-start; flex-direction:column; gap:8px; }
+}
