@@ -1353,6 +1353,26 @@
       });
     });
 
+    // A commercial CTA has an ordinary Contacto href; it does not match the
+    // direct channel listeners above. Log the selected channel only when the
+    // router actually opens it, never for simply opening the chooser.
+    document.addEventListener('sl:contact-method', function(event){
+      var selected = event.detail || {};
+      var methodEvents = { email:'email_click', whatsapp:'whatsapp_click', form:'contact_form_open' };
+      var methods = ['email','whatsapp','form'];
+      var intents = ['general','monthly','tax','late'];
+      var locations = ['navigation','hero','service_card','final_cta','pricing','sidebar',
+        'article_cta','contact_details','footer','unclassified'];
+      if (methods.indexOf(selected.method) < 0 || intents.indexOf(selected.intent) < 0 ||
+          locations.indexOf(selected.location) < 0) return;
+      send(methodEvents[selected.method], {
+        contact_method: selected.method,
+        cta_location: selected.location,
+        landing_intent: LANDING_INTENT,
+        requested_service: selected.intent
+      });
+    });
+
     // 5) Envio del formulario. El formulario vive en un iframe de Tally, asi que
     //    no hay evento submit local: Tally publica un postMessage al enviarse.
     //    Solo se lee el tipo de evento; nunca las respuestas.

@@ -153,6 +153,7 @@
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
+<link rel="stylesheet" href="/assets/css/contact-routing.css?v=1">
 </head>
 <body>
 
@@ -202,7 +203,7 @@
     </nav>
     <div class="nav-cta">
       <button class="lang" id="langToggle" type="button" aria-label="ES/EN · Cambiar idioma" data-track-event="lang_toggle" data-track-section="header" data-track-label="idioma_es_en"><span data-l="es" class="on">ES</span><span class="sep">/</span><span data-l="en">EN</span></button>
-      <a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="header" data-track-label="revisar_cumplimiento" data-en-html="Review my compliance <span class=&quot;arr&quot;></span>">Revisar mi cumplimiento <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="header" data-track-label="revisar_cumplimiento" data-en-html="Review my compliance <span class=&quot;arr&quot;></span>" data-sl-contact="late" data-sl-contact-location="navigation">Revisar mi cumplimiento <span class="arr"></span></a>
       <button class="menu-toggle" type="button" aria-controls="site-primary-navigation" aria-expanded="false"><span data-en="Menu">Menú</span></button>
     </div>
   </div>
@@ -291,7 +292,7 @@
 <div class="blog-callout">
   <span class="blog-callout-label">Evaluación inicial</span>
   <p>¿Tienes meses de IVU sin radicar? Podemos ayudarte a evaluar cuántos períodos faltan, calcular el balance aproximado y definir el camino más claro para regularizarte.</p>
-  <p style="margin-top:16px;margin-bottom:0"><a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_ivu_atrasado_mid">Revisar mi IVU <span class="arr"></span></a></p>
+  <p style="margin-top:16px;margin-bottom:0"><a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_ivu_atrasado_mid" data-sl-contact="late" data-sl-contact-location="article_cta">Revisar mi IVU <span class="arr"></span></a><a class="sl-contact-alternative" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="late" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a></p>
 </div>
 <hr>
 <h2>Cuándo el problema escala más allá de las multas</h2>
@@ -348,7 +349,7 @@
 <li>Cuál es el mejor mecanismo para regularizarte en función de tu flujo de caja</li>
 </ul>
 <p>Ese es exactamente el proceso con el que trabajamos: evaluación de la situación real, identificación de prioridades, y un plan claro para recuperar el control. Si también tienes otras obligaciones pendientes, revisa nuestra guía de <a href="/blog/planillas-atrasadas-puerto-rico-como-regularizarse/">planillas atrasadas</a> o visita <a href="/clientes-atrasados/">clientes con atrasos</a>.</p>
-<p>Si tienes atrasos en IVU, planillas u otras obligaciones contributivas, puedes <a href="/contacto/">solicitar una evaluación inicial sin compromiso</a> para entender exactamente dónde estás y qué opciones tienes.</p>
+<p>Si tienes atrasos en IVU, planillas u otras obligaciones contributivas, puedes <a href="/contacto/" data-sl-contact="late" data-sl-contact-location="article_cta">solicitar una evaluación inicial sin compromiso</a><span class="sl-contact-alternative-wrap"> (<a class="sl-contact-alternative sl-contact-alternative-inline" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="late" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a>)</span> para entender exactamente dónde estás y qué opciones tienes.</p>
 <hr>
 <h2>Preguntas frecuentes sobre IVU atrasado en Puerto Rico</h2>
 <details class="q" style="border-top:1px solid var(--line);padding:20px 0">
@@ -426,7 +427,7 @@
     <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en-html="Do you have questions about your situation?<br><em>Request a free initial evaluation.</em>">¿Tienes dudas sobre tu situación?<br><em>Solicita una evaluación inicial gratuita.</em></h2>
     <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="No commitment. The first conversation is to understand your case.">Sin compromiso. La primera conversación es para entender tu caso.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html='Review my compliance <span class="arr"></span>'>Revisar mi cumplimiento <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html='Review my compliance <span class="arr"></span>' data-sl-contact="late" data-sl-contact-location="article_cta">Revisar mi cumplimiento <span class="arr"></span></a><a class="sl-contact-alternative" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="late" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a>
       <a href="https://wa.me/17879617041?text=Hola%2C%20necesito%20ayuda%20para%20revisar%20IVU%20atrasado%20o%20multas%20de%20SURI." target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_whatsapp" data-en-html='Write via WhatsApp <span class="arr"></span>'>Escribir por WhatsApp <span class="arr"></span></a>
     </div>
   </div>
@@ -538,6 +539,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=nav-03"></script>
+<script defer src="/assets/js/main.min.js?v=nav-contact-01"></script>
+<script defer src="/assets/js/contact-routing.js?v=1"></script>
 </body>
 </html>

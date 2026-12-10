@@ -166,6 +166,7 @@
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
+<link rel="stylesheet" href="/assets/css/contact-routing.css?v=1">
 </head>
 <body>
 <!-- ============ HEADER ============ -->
@@ -214,7 +215,7 @@
     </nav>
     <div class="nav-cta">
       <button class="lang" id="langToggle" type="button" aria-label="ES/EN · Cambiar idioma" data-track-event="lang_toggle" data-track-section="header" data-track-label="idioma_es_en"><span data-l="es" class="on">ES</span><span class="sep">/</span><span data-l="en">EN</span></button>
-      <a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="header" data-track-label="revisar_cumplimiento" data-en-html="Review my compliance <span class=&quot;arr&quot;></span>">Revisar mi cumplimiento <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-primary" data-track-event="cta_click" data-track-section="header" data-track-label="revisar_cumplimiento" data-en-html="Review my compliance <span class=&quot;arr&quot;></span>" data-sl-contact="tax" data-sl-contact-location="navigation">Revisar mi cumplimiento <span class="arr"></span></a>
       <button class="menu-toggle" type="button" aria-controls="site-primary-navigation" aria-expanded="false"><span data-en="Menu">Menú</span></button>
     </div>
   </div>
@@ -317,7 +318,7 @@
         </details>
         <details class="q" style="border-top:1px solid var(--line);padding:20px 0">
           <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">¿Qué pasa si nunca radiqué la Solicitud de Prórroga y ya pasó el 15 de abril?<span class="faq-plus">+</span></summary>
-          <p style="margin:16px 0 0;font-size:15px;color:var(--muted);line-height:1.7">Ya estás fuera del periodo de prórroga y la multa por no radicar puede aplicar desde abril. Entre más pronto radiques la planilla, menor la exposición — <a href="/contacto/">contáctanos para evaluar tu caso específico</a>.</p>
+          <p style="margin:16px 0 0;font-size:15px;color:var(--muted);line-height:1.7">Ya estás fuera del periodo de prórroga y la multa por no radicar puede aplicar desde abril. Entre más pronto radiques la planilla, menor la exposición — <a href="/contacto/" data-sl-contact="tax" data-sl-contact-location="article_cta">contáctanos para evaluar tu caso específico</a><span class="sl-contact-alternative-wrap"> (<a class="sl-contact-alternative sl-contact-alternative-inline" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="tax" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a>)</span>.</p>
         </details>
         <details class="q" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0">
           <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">¿La prórroga aplica igual para planillas de individuos y de corporaciones?<span class="faq-plus">+</span></summary>
@@ -329,7 +330,7 @@
         <p>En <strong>SL Accounting Services PR</strong> revisamos tu situación específica y te ayudamos a revisar los próximos pasos si quedó pendiente la radicación o el pago.</p>
         <div class="blog-callout">
           <span class="blog-callout-label">Próximo paso</span>
-          <p><a href="https://wa.me/17879617041?text=Hola%2C%20tengo%20una%20pr%C3%B3rroga%20para%20mi%20planilla%202025%20y%20quiero%20revisar%20mi%20situaci%C3%B3n%20antes%20del%2015%20de%20octubre." target="_blank" rel="noopener" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_prorroga_whatsapp_inline">Escríbenos por WhatsApp — el mensaje ya va listo</a> o <a href="/contacto/">solicita una evaluación inicial sin compromiso</a>.</p>
+          <p><a href="https://wa.me/17879617041?text=Hola%2C%20tengo%20una%20pr%C3%B3rroga%20para%20mi%20planilla%202025%20y%20quiero%20revisar%20mi%20situaci%C3%B3n%20antes%20del%2015%20de%20octubre." target="_blank" rel="noopener" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_prorroga_whatsapp_inline">Escríbenos por WhatsApp — el mensaje ya va listo</a> o <a href="/contacto/" data-sl-contact="tax" data-sl-contact-location="article_cta">solicita una evaluación inicial sin compromiso</a><span class="sl-contact-alternative-wrap"> (<a class="sl-contact-alternative sl-contact-alternative-inline" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="tax" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a>)</span>.</p>
         </div>
 
         <div class="blog-fuentes">
@@ -358,9 +359,9 @@
              class="btn btn-gold"
              data-track-event="cta_click"
              data-track-section="blog_sidebar"
-             data-track-label="cta_prorroga_sidebar">
+             data-track-label="cta_prorroga_sidebar" data-sl-contact="tax" data-sl-contact-location="sidebar">
             Evaluar mi caso <span class="arr"></span>
-          </a>
+          </a><a class="sl-contact-alternative" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="tax" data-sl-contact-location="sidebar" data-en="Other ways to contact us">Otro medio de contacto</a>
           <a href="https://wa.me/17879617041?text=Hola%2C%20tengo%20una%20pr%C3%B3rroga%20para%20mi%20planilla%202025%20y%20quiero%20revisar%20mi%20situaci%C3%B3n%20antes%20del%2015%20de%20octubre."
              target="_blank"
              rel="noopener"
@@ -382,7 +383,7 @@
     <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400">¿Balance pendiente o dudas con tu prórroga?<br><em>Atiende tu balance o radicación pendiente.</em></h2>
     <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:440px;margin:0 auto 28px;font-weight:300">Revisamos el estado de tu Solicitud de Prórroga, tu balance y tus documentos antes de radicar.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_prorroga_contacto">Evaluar mi caso <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_prorroga_contacto" data-sl-contact="tax" data-sl-contact-location="article_cta">Evaluar mi caso <span class="arr"></span></a><a class="sl-contact-alternative" href="/contacto/" data-sl-contact="choose" data-sl-contact-intent="tax" data-sl-contact-location="article_cta" data-en="Other ways to contact us">Otro medio de contacto</a>
       <a href="https://wa.me/17879617041?text=Hola%2C%20tengo%20una%20pr%C3%B3rroga%20para%20mi%20planilla%202025%20y%20quiero%20revisar%20mi%20situaci%C3%B3n%20antes%20del%2015%20de%20octubre." target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_prorroga_whatsapp">Escribir por WhatsApp <span class="arr"></span></a>
     </div>
   </div>
@@ -496,6 +497,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=nav-03"></script>
+<script defer src="/assets/js/main.min.js?v=nav-contact-01"></script>
+<script defer src="/assets/js/contact-routing.js?v=1"></script>
 </body>
 </html>

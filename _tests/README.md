@@ -83,3 +83,12 @@ NODE_PATH="$TEST_DEPS/node_modules" node _tests/navigation-browser.cjs
 ```
 
 Se comprueban tamaños táctiles, Escape, orden de enfoque, cambio de orientación, grupos sin JavaScript, versión inglesa y acceso a WhatsApp sin cubrir elementos ni imprimirse. `SL_ENGINE=webkit` utiliza el motor de Playwright. `SL_ORIGIN=https://accountingsl.com` permite probar las rutas publicadas; `SL_CURL_REPLAY=1` ejecuta en navegador los archivos públicos obtenidos por HTTP.
+
+## Contacto comercial adaptable
+
+```sh
+python3 scripts/build-commercial-contact.py --check
+NODE_PATH="$TEST_DEPS/node_modules" node _tests/commercial-contact-browser.cjs
+```
+
+Simula agentes de escritorio, teléfono, iPadOS, híbrido y desconocido. Comprueba el contexto del borrador, la opción de correo/WhatsApp/formulario, el foco, el CTA explícito de atrasos en Inicio, el enlace tradicional sin JS, el formulario sin cambio y que cada elección emita un solo evento de canal. El paso que abre una aplicación se sustituye únicamente en el fixture; el resto se prueba contra archivos reales. `SL_ORIGIN`, `SL_CURL_REPLAY=1`, `SL_VERIFY` y `SL_ENGINE=webkit` permiten reproducir en otras máquinas o contra producción.
