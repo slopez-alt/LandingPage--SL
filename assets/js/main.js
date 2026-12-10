@@ -978,6 +978,7 @@
     // se mide, seria un parametro aparte (requested_service).
     function landingIntent(){
       var p = location.pathname;
+      if (/^\/planillas-puerto-rico(?:\/|$)/.test(p)) return 'tax_preparation';
       if (p.indexOf('/contabilidad-mensual-corporaciones') === 0) return 'monthly_accounting';
       if (p.indexOf('/clientes-atrasados') === 0)                 return 'back_filings';
       if (p.indexOf('/contable-en-') === 0)                       return 'accounting_services';
@@ -1072,10 +1073,15 @@
     // 2) WhatsApp — evento dedicado, sin duplicar por enlaces anidados.
     document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(function(el){
       el.addEventListener('click', function(){
+        const label = el.getAttribute('data-track-label');
+        // Only the three service cards identify a customer category.
+        const category = LANDING_INTENT === 'tax_preparation' && el.getAttribute('data-track-section') === 'service_card'
+          && ['individuos', 'cuenta_propia', 'negocios'].includes(label) ? label : '';
         send('whatsapp_click', {
           contact_method:   'whatsapp',
           cta_location:     ctaLocation(el),
-          landing_intent:   LANDING_INTENT
+          landing_intent:   LANDING_INTENT,
+          customer_category: category
         });
       });
     });
