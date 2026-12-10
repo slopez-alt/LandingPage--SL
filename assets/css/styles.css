@@ -7,16 +7,6 @@
 @font-face{font-family:'Instrument Serif Fallback';src:local('Georgia');size-adjust:76.61%;ascent-override:129.22%;descent-override:40.46%;line-gap-override:0%}
 @font-face{font-family:'Geist Fallback';src:local('Arial');size-adjust:104.81%;ascent-override:95.89%;descent-override:28.15%;line-gap-override:0%}
 
-/* ============ PERFORMANCE — font-display ============ */
-* { box-sizing: border-box; }
-
-/* Instrucción de font-display para fuentes custom si se agregan en el futuro */
-@supports (font-display: swap) {
-  @font-face {
-    font-display: swap;
-  }
-}
-
   :root{
     --navy:#0E1F38;
     --navy-deep:#0A1628;
@@ -39,14 +29,28 @@
     --serif: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, 'Times New Roman', serif;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
     --sans: 'Geist', 'Geist Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* Fundamentos SL: los componentes pueden ajustar relación y escala,
+       pero comparten paleta, columnas y estados de interacción. */
+    --sl-gutter:32px;
+    --sl-gutter-compact:24px;
+    --sl-gutter-narrow:20px;
+    --sl-body-size:1rem;
+    --sl-body-leading:1.6;
+    --sl-heading-size:clamp(36px,4.6vw,60px);
+    --sl-action-radius:2px;
+    --sl-action-ink:#07111F;
+    --sl-action-gold-hover:#A5813E;
+    --sl-feedback-time:160ms;
+    --sl-focus-light:#fff;
+    --sl-focus-dark:var(--navy);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Geist','Geist Fallback','Helvetica Neue',Helvetica,Arial,sans-serif;
+    font-family:var(--sans);
     color:var(--ink);background:var(--paper);
-    font-size:16px;line-height:1.6;font-weight:400;
+    font-size:var(--sl-body-size);line-height:var(--sl-body-leading);font-weight:400;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
   img{max-width:100%;display:block}
@@ -54,7 +58,7 @@
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
   input,select,textarea{font-family:inherit;color:inherit}
 
-  .container{max-width:var(--container);margin:0 auto;padding:0 32px}
+  .container{max-width:var(--container);margin:0 auto;padding:0 var(--sl-gutter)}
 
   /* ---------- TYPE ---------- */
   h1,h2,h3,h4,h5{margin:0;font-weight:400;letter-spacing:-.005em}
@@ -71,7 +75,7 @@
 
   h2.section-title{
     font-family:'Instrument Serif',Georgia,serif;
-    font-size:clamp(36px,4.6vw,60px);
+    font-size:var(--sl-heading-size);
     line-height:1.05;letter-spacing:-.012em;color:var(--ink);margin-top:24px;max-width:880px;
   }
   h2.section-title.center{margin-left:auto;margin-right:auto;text-align:center}
@@ -84,27 +88,22 @@
   /* ---------- BUTTONS ---------- */
   .btn{
     display:inline-flex;align-items:center;gap:12px;
-    padding:15px 24px;border-radius:2px;
+    padding:15px 24px;border-radius:var(--sl-action-radius);
     font-size:12.5px;font-weight:500;letter-spacing:.06em;
-    transition:background .35s ease, color .35s ease, border-color .35s ease;
+    transition:background-color var(--sl-feedback-time) ease, color var(--sl-feedback-time) ease, border-color var(--sl-feedback-time) ease;
     white-space:nowrap;text-transform:uppercase;line-height:1.2;
   }
-  .btn .arr{
-    width:18px;height:1px;background:currentColor;position:relative;display:inline-block;
-    transition:width .3s ease, transform .3s var(--ease-standard);
-  }
-  .btn .arr::after{
-    content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;
-    border-top:1px solid currentColor;border-right:1px solid currentColor;
-    transform:translateY(-50%) rotate(45deg);
-  }
-  .btn:hover .arr{width:24px;transform:translateX(4px)}
-  .btn-primary{background:var(--navy);color:#fff}
+  /* CTA con texto: el rótulo es suficiente en ambos idiomas. */
+  .btn .arr{display:none}
+  .btn-primary{background:var(--navy);color:#fff;position:relative;overflow:hidden}
   .btn-primary:hover{background:var(--ink)}
   .btn-ghost{background:transparent;color:var(--navy);border:1px solid rgba(14,31,56,.25)}
   .btn-ghost:hover{border-color:var(--navy);background:rgba(14,31,56,.03)}
-  .btn-gold{background:var(--gold);color:#fff;border:1px solid var(--gold)}
-  .btn-gold:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+  .btn-gold{
+    background:var(--gold);color:var(--sl-action-ink);font-weight:600;border:1px solid var(--gold);
+    position:relative;overflow:hidden;
+  }
+  .btn-gold:hover{background:var(--sl-action-gold-hover);border-color:var(--sl-action-gold-hover)}
   .btn-on-dark{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
   .btn-on-dark:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
   .btn-light{background:#fff;color:var(--navy)}
@@ -1446,7 +1445,7 @@
     .validation-item:nth-child(2n){border-right:none}
   }
   @media (max-width: 720px){
-    .container{padding:0 20px}
+    .container{padding:0 var(--sl-gutter-narrow)}
     section{padding:60px 0}
     .compliance-strip{padding:10px 0}
     .strip-inner span{padding:2px 14px}
@@ -1694,32 +1693,6 @@
   /* KPI cells hover */
   .kpi-item{transition:background .25s ease;cursor:default}
   .kpi-item:hover{background:rgba(184,149,89,.06)}
-
-  /* --- GOLD CTA VARIANT (para hero oscuro) --- */
-  .btn-gold{
-    background:var(--gold);
-    color:#07111F;
-    font-weight:600;
-    border:1px solid var(--gold);
-    position:relative;
-    overflow:hidden;
-  }
-  .btn-gold::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg, rgba(255,255,255,.22) 0%, transparent 55%);
-    opacity:0;transition:opacity .22s var(--ease-standard);pointer-events:none;
-  }
-  .btn-gold:hover{background:#a5813e;border-color:#a5813e}
-  .btn-gold:hover::after{opacity:1}
-
-  /* CTA primary shine (para páginas internas con fondo claro) */
-  .btn-primary{position:relative;overflow:hidden}
-  .btn-primary::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, transparent 55%);
-    opacity:0;transition:opacity .22s var(--ease-standard);pointer-events:none;
-  }
-  .btn-primary:hover::after{opacity:1}
 
   /* --- PARA QUIÉN — CARDS PREMIUM --- */
   .pq-item{
@@ -3094,23 +3067,6 @@
     pointer-events:auto;
   }
 
-  /* ══════════════════════════════════════════════════════════
-     BUG FIX v8 — Arrow width oscillation
-     Root cause: .btn:hover .arr{width:24px} causes layout
-     reflow at flex-wrap breakpoints. Fix: width is frozen
-     at 18px; only transform moves the arrow visually.
-     ══════════════════════════════════════════════════════════ */
-
-  /* Remove width from transition — purely visual motion only */
-  .btn .arr{
-    transition:transform .3s var(--ease-standard);
-  }
-  /* On hover: arrow shifts right only — NO width change, NO reflow */
-  .btn:hover .arr{
-    width:18px !important;
-    transform:translateX(4px);
-  }
-
   /* Situaciones CTA container: stable wrapping */
   .sit-ctas{
     display:flex;
@@ -3751,8 +3707,7 @@
 
   @media(max-width:900px){
     .container{
-      padding-left:24px;
-      padding-right:24px;
+      padding-inline:var(--sl-gutter-compact);
     }
     .brand{
       gap:12px;
@@ -3786,8 +3741,7 @@
 
   @media(max-width:640px){
     .container{
-      padding-left:20px;
-      padding-right:20px;
+      padding-inline:var(--sl-gutter-narrow);
     }
     .nav{
       height:56px;
@@ -3829,8 +3783,7 @@
   /* Landscape mobile: poca altura disponible, hero editorial pero compacto */
   @media(max-height:520px) and (orientation:landscape){
     .container{
-      padding-left:24px;
-      padding-right:24px;
+      padding-inline:var(--sl-gutter-compact);
     }
     .nav{
       height:52px;
@@ -4767,3 +4720,17 @@ details.q summary::marker { display: none; }
   }
 }
 
+
+/* El doble contorno SL funciona sobre fondos claros, oscuros y dorados.
+   Los controles compuestos pueden adoptar un contorno interior para no
+   cortarlo dentro de superficies con overflow. */
+:is(a[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--sl-focus-light);
+  outline-offset:1px;
+  box-shadow:0 0 0 5px var(--sl-focus-dark);
+}
+@media (forced-colors: active){
+  :is(a[href],button,input:not([type="hidden"]),select,textarea,summary,[tabindex]):focus-visible{
+    outline-color:Highlight;
+  }
+}
