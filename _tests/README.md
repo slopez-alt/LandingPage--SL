@@ -73,7 +73,7 @@ Con Playwright y el mismo servidor estático:
 NODE_PATH="$TEST_DEPS/node_modules" node _tests/home-browser.cjs
 ```
 
-Verifica los recorridos comerciales a 320, 390, 768 y 1440 px: servicios, precios, medición interceptada, FAQ con teclado, cambio de idioma y navegación a Contacto. Se puede indicar `SL_ORIGIN=https://accountingsl.com` para ejecutar contra el sitio publicado. `SL_CURL_REPLAY=1` utiliza las respuestas públicas cuando el navegador no puede acceder directamente al dominio.
+Verifica el Home restaurado a 320, 390, 768 y 1440 px: portada original, enlaces comerciales, precios existentes, FAQ con teclado, cambio de idioma y navegación a Contacto sin revertir el menú global. Se puede indicar `SL_ORIGIN=https://accountingsl.com` para ejecutar contra el sitio publicado. `SL_CURL_REPLAY=1` utiliza las respuestas públicas cuando el navegador no puede acceder directamente al dominio.
 
 ## Navegación global (asignación 03)
 

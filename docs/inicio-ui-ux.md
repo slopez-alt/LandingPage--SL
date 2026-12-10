@@ -1,5 +1,7 @@
 # 02 · Página principal
 
+> Registro histórico del cambio fd8d3e5. Se restauró el contenido principal anterior por solicitud del propietario, sin revertir la navegación global. La hoja de estilos específica queda sin cargar para que las copias en caché del rediseño no pierdan sus estilos. Las propuestas nuevas quedan fuera de producción.
+
 ## Punto de partida
 
 El encabezado ocupaba aproximadamente una pantalla completa. Después venía un bloque de recursos de ocho tarjetas y recién más abajo aparecían los servicios de mayor interés comercial. Había animaciones de entrada y trazos luminosos que competían con la propuesta, varios botones con casi el mismo texto y dos secciones que repetían el proceso de atrasos.
