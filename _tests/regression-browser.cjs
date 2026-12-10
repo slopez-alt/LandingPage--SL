@@ -91,6 +91,14 @@ async function run() {
           assert.match(await page.locator('#calendarDayDetail').innerText(),/IVU/);
           await page.locator('#calendarCloseDayDetail').click();
           assert.ok(await page.locator('[data-calendar-day="2027-7-20"]').evaluate(el=>document.activeElement===el));
+          await toggle();
+          assert.equal(await page.locator('html').getAttribute('lang'),'en');
+          assert.match(await page.locator('#calendarMonthLabel').innerText(),/July 2027/);
+          assert.match(await page.locator('.calendar-education').innerText(),/Quarterly employer returns/);
+          assert.equal(await page.locator('.calendar-education a[href="/blog/en/contribucion-estimada-puerto-rico/"]').count(),1);
+          await toggle();
+          assert.equal(await page.locator('html').getAttribute('lang'),'es');
+
         }
         if (groups.includes('agenda')) {
           await view("agenda");

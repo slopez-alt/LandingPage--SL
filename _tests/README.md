@@ -41,3 +41,16 @@ NODE_PATH="$TEST_DEPS/node_modules" SL_ORIGIN=https://accountingsl.com \
 Usa `SL_GROUPS=calendar,agenda,analytics,landing,blog,promo,menu,links` para acotar el recorrido. Si Chromium no puede alcanzar el proxy, `SL_CURL_REPLAY=1` ejecuta en Chromium las respuestas HTTP obtenidas directamente del dominio. No sustituye archivos de producción por copias locales. También se pueden comparar por SHA o byte a byte los archivos publicados con el commit probado.
 
 Estos archivos son evidencia reproducible en GitHub. No se modificaron la configuración de despliegue, los permisos de Actions ni la configuración de Analytics.
+
+## Calendario: validación de la interfaz y de fechas exportadas
+
+```sh
+node --test _tests/*.test.cjs
+python3 _tests/sitemap.test.py
+SL_WIDTHS=390,768,1440 SL_GROUPS=calendar,agenda,ics,prefs \
+  NODE_PATH="$TEST_DEPS/node_modules" node _tests/regression-browser.cjs
+```
+
+`SL_ENGINE=webkit` permite repetir el recorrido con el WebKit de Playwright, después de instalarlo. No es Safari de iOS/macOS. Con Chrome o Edge instalados, se puede usar `SL_CHANNEL=chrome` o `SL_CHANNEL=msedge`. El recorrido cubre navegación y enfoque, cuadrícula de siete columnas, proporción de escritorio, filtros combinados, movimiento reducido, agenda anual, descargas ICS y su fecha de día completo, preferencias estrictamente visuales y ausencia de desplazamiento horizontal.
+
+Los tests de ICS verifican UTF-8, escape de texto y exclusión de fechas aproximadas o pendientes. El test de sitemap compara fecha editorial, canónica, alternates y enlaces entrantes del conjunto publicado. Las pruebas no necesitan instalar una PWA, modificar GitHub Actions ni enviar datos a servicios externos.
