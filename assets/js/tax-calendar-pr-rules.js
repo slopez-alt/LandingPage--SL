@@ -615,7 +615,7 @@
     "sourceConfirmed": true,
     "sourceStatus": "confirmed",
     "dueRuleText": "Día 15 | del mes siguiente",
-    "notes": "Depósito mensual del 10% retenido sobre pagos por servicios profesionales designados a residentes de PR. Vence el día 15 del mes siguiente al mes en que se hizo la retención. Primer $1,500 pagado al año por proveedor está exento. Si el proveedor tiene certificado de exención (total o parcial), aplica la tasa reducida o cero. Regla fin de semana aplica.",
+    "notes": "Depósito mensual del 10% retenido sobre pagos por servicios profesionales designados a residentes de PR. Vence el día 15 del mes siguiente al mes en que se hizo la retención. Los primeros $500 pagados durante el año natural al proveedor no están sujetos a retención. Si el proveedor tiene certificado de exención (total o parcial), aplica la tasa reducida o cero. Regla fin de semana aplica.",
     "requiresReview": false,
     "day": 15
   },
