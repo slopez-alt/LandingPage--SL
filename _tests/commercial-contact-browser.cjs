@@ -90,7 +90,7 @@ async function choices(a, selector, expected, openingLocation, motion='reduce') 
       {label:'small iPhone',path:tax,selector:'main [data-track-label="planillas_evaluacion"]',width:320,ua:iphone,touch:true,recommended:'whatsapp',intent:'tax',method:'phone',landing:'tax_preparation',loc:'hero',denied:true},
       {label:'iPadOS desktop UA',path:tax,selector:'main [data-track-label="planillas_evaluacion"]',width:1024,ua:ipad,touch:true,intent:'tax',method:'form',landing:'tax_preparation',loc:'hero'},
       {label:'hybrid',path:tax,selector:'main [data-track-label="planillas_evaluacion"]',width:980,ua:windows,touch:true,intent:'tax',method:'email',landing:'tax_preparation',loc:'hero'},
-      {label:'unknown touch',path:'/',selector:'#inicio [data-track-label="ponerme_al_dia"]',width:390,ua:'Unknown/1.0',touch:true,intent:'late',method:'phone',landing:'general',loc:'hero'},
+      {label:'unknown touch',path:'/',selector:'#situaciones [data-sl-contact="late"]',width:390,ua:'Unknown/1.0',touch:true,intent:'late',method:'phone',landing:'general',loc:'service_card'},
     ]) {
       const a=await fixture(browser,device);
       await a.goto(device.path);
@@ -133,8 +133,8 @@ async function choices(a, selector, expected, openingLocation, motion='reduce') 
       assert.ok(await launch.evaluate(el=>el===document.activeElement));
       assert.ok(!a.external.some(url=>url.hostname==='wa.me'||url.hostname==='api.whatsapp.com'));
       if(device.path==='/') {
-        assert.equal(await launch.getAttribute('href'),late);
-        assert.equal(await a.page.locator('[data-track-label="ver_casos_atrasos"]').getAttribute('data-sl-contact'),null);
+        assert.equal(await launch.getAttribute('href'),'/contacto/');
+        assert.equal(await a.page.locator('main a[href="/clientes-atrasados/"]').first().getAttribute('data-sl-contact'),null);
       }
       await a.page.close();
       console.log('PASS universal contact',device.label);

@@ -66,10 +66,15 @@ def build(path, raw):
         attrs = {k: unescape(d or s) for k,d,s in ATTR.findall(clean)}
         href, class_name = attrs.get('href',''), attrs.get('class','')
         text = words(inner)
+        # Editorial Home actions pin their specific service; only Contacto
+        # fallbacks may use these author-controlled, closed-set annotations.
+        pinned = attrs.get('data-sl-contact-authored')
+        if path != 'index.html' or not CONTACT.match(href) or pinned not in ('general','monthly','tax','late'):
+            pinned = None
         authored = '<a' + clean + '>' + inner + '</a>'
         home_catchup = (path == 'index.html' and href == '/clientes-atrasados/' and
                         attrs.get('data-track-section') == 'hero' and attrs.get('data-track-label') == 'ponerme_al_dia')
-        if ((not CONTACT.match(href) and not home_catchup) or not CTA_TEXT.search(text) or EXPLICIT.search(text)
+        if ((not CONTACT.match(href) and not home_catchup) or (not pinned and not CTA_TEXT.search(text)) or EXPLICIT.search(text)
                 or attrs.get('data-track-event') == 'nav_click' or 'download' in attrs):
             return authored if clean != opening else m[0]
         if re.search(r'/contacto/(?:index\.html)$', '/' + path):
@@ -86,7 +91,7 @@ def build(path, raw):
             elif path.startswith('blog/'): loc='article_cta'
             elif re.search(r'\bbtn\b',class_name): loc='service_card'
             else: loc='unclassified'
-        intent = group(path,label,section)
+        intent = pinned or group(path,label,section)
         labels[intent] += 1
         # This authored CTA is the launch point; no repeated alternative link
         # is needed, because the selector always exposes all four channels.
