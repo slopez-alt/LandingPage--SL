@@ -17,7 +17,7 @@ async function run() {
   else if (process.env.SL_CHROMIUM) launch.executablePath = process.env.SL_CHROMIUM;
   const browser = await chromium.launch(launch);
   try {
-    for (const width of [390, 1440]) {
+    for (const width of (process.env.SL_WIDTHS || "390,1440").split(",").map(Number)) {
       const page = await browser.newPage({viewport:{width,height:850}, timezoneId:'America/Puerto_Rico'});
       page.setDefaultTimeout(8000);
       page.setDefaultNavigationTimeout(process.env.SL_CURL_REPLAY ? 45000 : 15000);
@@ -42,7 +42,10 @@ async function run() {
         if (!(await page.locator('.lang-mob-only').isVisible())) await page.locator('.menu-toggle').click();
         return page.locator('.lang-mob-only').click();
       };
-      const expand = async () => page.locator('#calendarExpandToggle').evaluate(x=>x.click());
+      const small = width <= 820;
+      const view = async name => {
+        if (small) await page.locator('[data-calendar-view-button="'+name+'"]').click();
+      };
       if (groups.includes('calendar') || groups.includes('agenda')) {
         await get(calendar);
         await page.locator('#calendarMonthGrid [data-calendar-day]').first().waitFor({state:'attached'});
@@ -59,16 +62,34 @@ async function run() {
           assert.doesNotMatch(fact.rule,/\$1,500/);
           assert.match(fact.due,/15 de abril de 2027.*2026/);
           assert.ok(fact.visible.includes('año contributivo 2026'));
+          const geometry = await page.evaluate(() => {
+            const rect = id => document.getElementById(id).getBoundingClientRect();
+            const cells = [...document.querySelectorAll('#calendarMonthGrid > *')];
+            const stats = ['calendarNext7','calendarNext30','calendarThisMonth'].map(id=>document.getElementById(id).closest('article').getBoundingClientRect().y);
+            return { x: cells.slice(0,7).map(x=>x.getBoundingClientRect().x), columns: getComputedStyle(document.querySelector('#calendarMonthGrid')).gridTemplateColumns.split(' ').length,
+              stats, view: rect('calendario-mensual').width, agenda: rect('proximos-vencimientos').width,
+              overflow: document.documentElement.scrollWidth > innerWidth };
+          });
+          assert.equal(geometry.columns,7);
+          assert.equal(new Set(geometry.x).size,7);
+          assert.equal(new Set(geometry.stats).size,1);
+          assert.equal(geometry.overflow,false);
+          if (!small) assert.ok(geometry.view/(geometry.view+geometry.agenda) > .68 && geometry.view/(geometry.view+geometry.agenda) < .72);
+          assert.equal(await page.locator('#proximos-vencimientos').isVisible(), !small);
+          await page.locator('[data-calendar-day="2027-7-20"]').click();
+          assert.match(await page.locator('#calendarDayDetail').innerText(),/IVU/);
+          await page.locator('#calendarCloseDayDetail').click();
+          assert.ok(await page.locator('[data-calendar-day="2027-7-20"]').evaluate(el=>document.activeElement===el));
         }
         if (groups.includes('agenda')) {
-          await expand();
-          await page.locator('[data-agenda-range="year"]').evaluate(x=>x.click());
+          await view("agenda");
+          await page.locator('[data-agenda-range="year"]').click();
           const cards = page.locator('#deadlineList .deadline-card');
           const rows = await cards.allTextContents();
           assert.ok(rows.length > 10, 'Annual view is not truncated');
           assert.match(rows[0], /ene.*2027.*Venció hace/);
           assert.match(rows.at(-1), /dic.*2027/);
-          await page.locator('[data-calendar-filter="Hacienda PR"]').evaluate(x=>x.click());
+          await page.locator('#calendarAgency').selectOption('Hacienda PR');
           assert.ok(await cards.count() > 10);
           assert.ok((await cards.locator('.deadline-meta > span:first-child').allTextContents()).every(x=>x.includes('Hacienda PR')));
           await page.locator('[data-agenda-range="7"]').evaluate(x=>x.click());
@@ -77,8 +98,11 @@ async function run() {
           await page.locator('[data-agenda-range="month"]').evaluate(x=>x.click());
           assert.ok((await cards.locator('.deadline-date').allTextContents()).every(x=>/jul.*2027/.test(x)));
           await page.locator('[data-agenda-range="year"]').evaluate(x=>x.click());
-          for(let i=0;i<6;i++) await page.locator('#calendarNextMonth').evaluate(x=>x.click());
-          assert.ok((await cards.locator('.deadline-date').allTextContents()).every(x=>x.includes('2028')));
+          await view('calendar');
+          for(let i=0;i<6;i++) await page.locator('#calendarNextMonth').click();
+          await view('agenda');
+          const annual = await cards.locator('.deadline-date').allTextContents();
+          assert.ok(annual.length > 10 && annual.every(x=>x.includes('2028')));
         }
         console.log('PASS calendar/agenda at width',width);
       }

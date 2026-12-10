@@ -32,6 +32,7 @@
 <link rel="preload" href="/assets/fonts/geist-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/css/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/styles.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/tax-calendar-ui.css?v=1">
 <style>
   /* CSS crítico inline para renderizado inmediato sin FOUC */
   *,*::before,*::after{box-sizing:border-box}
@@ -149,58 +150,164 @@
 
 
 
-<!-- ============ HERO INTERNO ============ -->
-<section class="tool-hero tax-calendar-hero">
+<section class="calendar-intro">
   <div class="container">
-    <div>
-      <span class="tool-kicker" data-en="2027 filing season · Tax year 2026">Temporada 2027 · Año contributivo 2026</span>
-      <h1 data-en="PR Tax Calendar 2027">Calendario contributivo 2027 — Puerto Rico</h1>
-      <p data-en="See 2027 Puerto Rico filing dates for tax year 2026, plus recurring deadlines.">Consulta los vencimientos de radicación en 2027 para el año contributivo 2026 y las obligaciones recurrentes de Puerto Rico.</p>
-      <div class="tool-hero-actions">
-        <a href="#proximos-vencimientos" class="btn btn-primary" data-en-html="View upcoming deadlines <span class=&quot;arr&quot;></span>">Ver próximos vencimientos <span class="arr"></span></a>
-        <a href="#calendario-mensual" class="btn btn-secondary" data-en-html="Explore calendar <span class=&quot;arr&quot;></span>">Explorar calendario <span class="arr"></span></a>
-      </div>
+    <span class="tool-kicker" data-en="2027 filing season · Tax year 2026">Temporada 2027 · Año contributivo 2026</span>
+    <h1 data-en="PR Tax Calendar 2027">Calendario contributivo 2027 — Puerto Rico</h1>
+  </div>
+</section>
+
+<!-- ============ CALENDARIO CONTRIBUTIVO ============ -->
+<section class="tax-calendar tax-calendar-workspace" data-tax-calendar data-calendar-view="calendar">
+  <div class="container">
+    <div class="calendar-dashboard">
+      <article class="calendar-metric calendar-metric-featured">
+        <span class="calendar-metric-label" data-en="Next deadline">Próximo vencimiento</span>
+        <strong id="calendarNextTitle">—</strong>
+        <div class="calendar-feature-meta"><small id="calendarNextDate">—</small><small id="calendarNextAgency" hidden></small></div>
+      </article>
+      <article class="calendar-metric">
+        <span class="calendar-metric-label" data-en="Next 7 days">Próximos 7 días</span>
+        <strong id="calendarNext7">0</strong>
+      </article>
+      <article class="calendar-metric">
+        <span class="calendar-metric-label" data-en="Next 30 days">Próximos 30 días</span>
+        <strong id="calendarNext30">0</strong>
+      </article>
+      <article class="calendar-metric">
+        <span class="calendar-metric-label" data-en="This month">Este mes</span>
+        <strong id="calendarThisMonth">0</strong>
+      </article>
+    </div>
+
+    <div class="calendar-filterbar">
+      <label for="calendarTaxpayer">
+        <span data-en="Taxpayer type">Tipo de contribuyente</span>
+        <select id="calendarTaxpayer">
+          <option value="all" data-en="All types">Todos los tipos</option>
+          <option value="Individuo" data-en="Individuals">Individuos</option>
+          <option value="Negocio" data-en="Businesses">Negocios</option>
+          <option value="Patronal" data-en="Payroll">Patronal</option>
+        </select>
+      </label>
+      <label for="calendarAgency">
+        <span data-en="Agency">Agencia</span>
+        <select id="calendarAgency">
+          <option value="all" data-en="All agencies">Todas las agencias</option>
+          <option value="Hacienda PR">Hacienda PR</option>
+          <option value="CRIM">CRIM</option>
+          <option value="IRS/Federal">IRS/Federal</option>
+          <option value="Municipios" data-en="Municipalities">Municipios</option>
+          <option value="DTRH">DTRH</option>
+          <option value="CFSE">CFSE</option>
+          <option value="FinCEN">FinCEN</option>
+          <option value="CTPR">CTPR</option>
+          <option value="Dpto. de Estado PR" data-en="PR Department of State">Dpto. de Estado PR</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="calendar-view-control" role="group" aria-label="Vista del calendario / Calendar view">
+      <button type="button" data-calendar-view-button="calendar" aria-pressed="true" aria-controls="calendario-mensual" data-en="Calendar">Calendario</button>
+      <button type="button" data-calendar-view-button="agenda" aria-pressed="false" aria-controls="proximos-vencimientos" data-en="Agenda">Agenda</button>
+    </div>
+
+    <div class="calendar-layout">
+      <section class="calendar-main" id="calendario-mensual" aria-labelledby="calendarMonthLabel">
+        <div class="calendar-panel-head">
+          <h2 id="calendarMonthLabel" aria-live="polite">—</h2>
+          <div class="calendar-nav-controls">
+            <button type="button" id="calendarPrevMonth" aria-label="Mes anterior / Previous month">‹</button>
+            <button type="button" id="calendarToday" data-en="Today">Hoy</button>
+            <button type="button" id="calendarNextMonth" aria-label="Mes siguiente / Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span data-en="Sun">Dom</span><span data-en="Mon">Lun</span><span data-en="Tue">Mar</span><span data-en="Wed">Mié</span><span data-en="Thu">Jue</span><span data-en="Fri">Vie</span><span data-en="Sat">Sáb</span>
+        </div>
+        <div class="calendar-month-grid" id="calendarMonthGrid" role="group" aria-labelledby="calendarMonthLabel"></div>
+        <p class="calendar-legend"><span class="calendar-dot" aria-hidden="true"></span> <span data-en="Day with deadlines">Día con vencimientos</span></p>
+        <div class="calendar-day-detail" id="calendarDayDetail" aria-live="polite" hidden></div>
+      </section>
+
+      <aside class="calendar-agenda" id="proximos-vencimientos" aria-labelledby="calendarAgendaTitle">
+        <div class="calendar-panel-head compact">
+          <h2 id="calendarAgendaTitle" data-en="Agenda">Agenda</h2>
+        </div>
+        <div class="agenda-range" role="group" aria-label="Rango de vencimientos / Deadline range">
+          <button type="button" class="active" data-agenda-range="7" aria-pressed="true" data-en="Next 7 days">Próximos 7 días</button>
+          <button type="button" data-agenda-range="30" aria-pressed="false" data-en="Next 30 days">Próximos 30 días</button>
+          <button type="button" data-agenda-range="month" aria-pressed="false" data-en="This month">Este mes</button>
+          <button type="button" data-agenda-range="year" aria-pressed="false" data-en="All year">Todo el año</button>
+        </div>
+        <div class="deadline-list" id="deadlineList" tabindex="0" role="region" aria-label="Lista de vencimientos / Deadline list"></div>
+      </aside>
     </div>
   </div>
 </section>
 
+<!-- ============ NOTA GENERAL ============ -->
+<section class="calendar-technical">
+  <div class="container">
+    <p class="calendar-disclaimer" data-anim data-en="This tool is a general informational reference and does not replace individualized tax advice. Dates may vary due to holidays, law changes, administrative extensions, or specific circumstances.">
+      Esta herramienta es una referencia informativa general y no sustituye asesoría contributiva individualizada. Las fechas pueden variar por feriados, cambios de ley, prórrogas administrativas o circunstancias particulares.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="tool-cta calendar-final-cta">
+  <div class="container">
+    <div class="tool-cta-inner" data-anim>
+      <div>
+        <span class="section-tag" data-en="Monthly compliance">Cumplimiento mensual</span>
+        <h2 data-en="Tired of tracking these dates yourself?">¿Cansado de vigilar estas fechas tú mismo?</h2>
+        <p data-en="If your business files IVU, runs payroll, or has recurring obligations, we can take the calendar off your hands and keep the business current month to month.">Si tu negocio radica IVU, corre nómina o tiene obligaciones recurrentes, podemos encargarnos del calendario y mantener el negocio al día mes a mes — no solo recordártelo.</p>
+      </div>
+      <div class="calendar-cta-actions">
+        <a href="/contabilidad-mensual-corporaciones/" class="btn btn-light" data-track-section="calendario_cta" data-track-label="cta_calendario_mensual" data-en-html="See monthly accounting <span class=&quot;arr&quot;></span>">Ver contabilidad mensual <span class="arr"></span></a>
+        <a href="/contable-en-puerto-rico/" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="calendario_cta" data-track-label="cta_calendario_contable" data-en="Talk about my business">Hablar sobre mi negocio</a>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- Fechas contributivas de la temporada 2027 -->
-<section style="padding:56px 0;background:var(--ivory);border-bottom:1px solid var(--line)">
+<section class="calendar-education">
   <div class="container">
     <div data-anim style="max-width:820px">
       <span class="section-tag" data-en="Key filing dates">Fechas clave</span>
       <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,32px);color:var(--ink);line-height:1.25;margin:16px 0 20px;font-weight:400" data-en="Important Puerto Rico tax dates in 2027">Fechas contributivas importantes en Puerto Rico 2027</h2>
-      <p style="font-size:15px;color:var(--muted);line-height:1.7;margin:0 0 24px" data-en="Reference list of recurring deadlines. Use the interactive calendar below for filters and upcoming dates.">Lista de referencia de vencimientos recurrentes. Usa el calendario interactivo más abajo para filtros y próximas fechas.</p>
+      <p style="font-size:15px;color:var(--muted);line-height:1.7;margin:0 0 24px" data-en="Reference list of recurring deadlines. Use the interactive calendar above for filters and upcoming dates.">Lista de referencia de vencimientos recurrentes. Usa el calendario interactivo arriba para filtros y próximas fechas.</p>
       <ul style="margin:0;padding:0;list-style:none;border-top:1px solid var(--line)">
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)">20 de cada mes</strong>
           <span><strong>IVU mensual</strong> — Radicación y pago del período anterior (ajuste por feriados/fines de semana). Consulta también <a href="/blog/consecuencias-ivu-atrasado-puerto-rico/">consecuencias del IVU atrasado</a>.</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)">15 ene 2027</strong>
           <span><strong>Contribución estimada de individuos 2026 — 4to plazo</strong></span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)">30 abr · 31 jul · 31 oct · 31 ene</strong>
           <span><strong>Planillas trimestrales patronales</strong> — Formulario 499 R-1B (Hacienda) y Formulario 941 (IRS), al último día del mes siguiente al cierre de cada trimestre</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)" data-en="Feb 1, 2027">1 feb 2027</strong>
           <span data-en="File in SURI: W-2PR, 499 R-3, 480.7A and 480.7D.">Radicación en SURI: W-2PR, 499 R-3, 480.7A y 480.7D.</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)" data-en="Mar 1, 2027">1 mar 2027</strong>
           <span data-en="File in SURI: 480.6A, 480.6B, 480.6B.1, 480.6D, 480.6G, 480.6SP, 480.6SP.2, 480.7F and 480.7G.">Radicación en SURI: 480.6A, 480.6B, 480.6B.1, 480.6D, 480.6G, 480.6SP, 480.6SP.2, 480.7F y 480.7G.</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)" data-en="Apr 15, 2027">15 abr 2027</strong>
           <span data-en="File in SURI: 480.6C and 480.30. General PR individual income tax return deadline for calendar tax year 2026.">Radicación en SURI: 480.6C y 480.30. Fecha general de la planilla de individuos de PR para el año contributivo 2026 (año natural).</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)" data-en="As applicable">Según aplique</strong>
           <span data-en="Optional 480.7E: due with the income tax return, including extensions. The 480.5 deadline depends on the related information return.">480.7E (opcional): vence con la planilla de contribución sobre ingresos, incluidas las prórrogas. La fecha del 480.5 depende de la informativa correspondiente.</span>
         </li>
-        <li style="padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:16px;font-size:15px;line-height:1.6">
+        <li class="calendar-reference-row">
           <strong style="font-family:var(--mono);font-size:12px;color:var(--gold-text)">Mensual / trimestral</strong>
           <span><strong>Retención por servicios prestados</strong> — Depósito en <a href="/blog/suri-guia-practica-duenos-negocio-puerto-rico/">SURI</a> no más tarde del día 15 del mes siguiente (planilla trimestral 480.6&nbsp;SP-1). Los depósitos de nómina son mensuales o bisemanales según la clasificación del patrono. Ver guía de <a href="/blog/retencion-en-el-origen-puerto-rico/">retención en el origen</a>.</span>
         </li>
@@ -235,110 +342,6 @@
   </div>
 </section>
 
-<!-- ============ CALENDARIO CONTRIBUTIVO ============ -->
-<section class="tax-calendar" data-tax-calendar>
-  <div class="container">
-    <div class="calendar-dashboard" data-anim>
-      <article class="calendar-metric calendar-metric-featured">
-        <span data-en="Next deadline">Próximo vencimiento</span>
-        <strong id="calendarNextTitle">—</strong>
-        <small id="calendarNextDate">—</small>
-      </article>
-      <article class="calendar-metric">
-        <span data-en="Next 7 days">Próximos 7 días</span>
-        <strong id="calendarNext7">0</strong>
-        <small data-en="active deadlines">vencimientos activos</small>
-      </article>
-      <article class="calendar-metric">
-        <span data-en="Next 30 days">Próximos 30 días</span>
-        <strong id="calendarNext30">0</strong>
-        <small data-en="to monitor">por monitorear</small>
-      </article>
-      <article class="calendar-metric">
-        <span data-en="This month">Este mes</span>
-        <strong id="calendarThisMonth">0</strong>
-        <small id="calendarAgencySummary">—</small>
-      </article>
-    </div>
-
-    <div class="calendar-filters" data-anim aria-label="Filtros de calendario contributivo">
-      <button type="button" class="active" data-calendar-filter="all" data-en="All">Todas</button>
-      <button type="button" data-calendar-filter="Individuo" data-en="Individuals">Individuos</button>
-      <button type="button" data-calendar-filter="Negocio" data-en="Businesses">Negocios</button>
-      <button type="button" data-calendar-filter="Patronal" data-en="Payroll">Patronal</button>
-      <button type="button" data-calendar-filter="Hacienda PR">Hacienda PR</button>
-      <button type="button" data-calendar-filter="CRIM">CRIM</button>
-      <button type="button" data-calendar-filter="IRS/Federal">IRS/Federal</button>
-      <button type="button" data-calendar-filter="Municipios" data-en="Municipalities">Municipios</button>
-      <button type="button" data-calendar-filter="DTRH">DTRH</button>
-      <button type="button" data-calendar-filter="CFSE">CFSE</button>
-      <button type="button" data-calendar-filter="FinCEN">FinCEN</button>
-    </div>
-
-    <div class="calendar-layout">
-      <div class="calendar-main" id="calendario-mensual" data-anim>
-        <div class="calendar-panel-head">
-          <div>
-            <span class="section-tag" data-en="Monthly view">Vista mensual</span>
-            <h2 id="calendarMonthLabel">—</h2>
-          </div>
-          <div class="calendar-nav-controls">
-            <button type="button" id="calendarExpandToggle" class="calendar-expand-toggle" aria-expanded="false" data-en="Expand calendar">Expandir calendario</button>
-            <button type="button" id="calendarPrevMonth" aria-label="Mes anterior">←</button>
-            <button type="button" id="calendarNextMonth" aria-label="Mes siguiente">→</button>
-          </div>
-        </div>
-        <div class="calendar-weekdays" aria-hidden="true">
-          <span data-en="Sun">Dom</span><span data-en="Mon">Lun</span><span data-en="Tue">Mar</span><span data-en="Wed">Mié</span><span data-en="Thu">Jue</span><span data-en="Fri">Vie</span><span data-en="Sat">Sáb</span>
-        </div>
-        <div class="calendar-month-grid" id="calendarMonthGrid"></div>
-        <div class="calendar-day-detail" id="calendarDayDetail" hidden></div>
-      </div>
-
-      <aside class="calendar-agenda" id="proximos-vencimientos" data-anim>
-        <div class="calendar-panel-head compact">
-          <div>
-            <span class="section-tag" data-en="Agenda">Agenda</span>
-            <h2 data-en="Deadlines">Vencimientos</h2>
-          </div>
-        </div>
-        <div class="agenda-range" aria-label="Rango de vencimientos">
-          <button type="button" class="active" data-agenda-range="7" data-en="Next 7 days">Próximos 7 días</button>
-          <button type="button" data-agenda-range="30" data-en="Next 30 days">Próximos 30 días</button>
-          <button type="button" data-agenda-range="month" data-en="This month">Este mes</button>
-          <button type="button" data-agenda-range="year" data-en="All year">Todo el año</button>
-        </div>
-        <div class="deadline-list" id="deadlineList"></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ============ NOTA GENERAL ============ -->
-<section class="calendar-technical">
-  <div class="container">
-    <p class="calendar-disclaimer" data-anim data-en="This tool is a general informational reference and does not replace individualized tax advice. Dates may vary due to holidays, law changes, administrative extensions, or specific circumstances.">
-      Esta herramienta es una referencia informativa general y no sustituye asesoría contributiva individualizada. Las fechas pueden variar por feriados, cambios de ley, prórrogas administrativas o circunstancias particulares.
-    </p>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="tool-cta calendar-final-cta">
-  <div class="container">
-    <div class="tool-cta-inner" data-anim>
-      <div>
-        <span class="section-tag" data-en="Monthly compliance">Cumplimiento mensual</span>
-        <h2 data-en="Tired of tracking these dates yourself?">¿Cansado de vigilar estas fechas tú mismo?</h2>
-        <p data-en="If your business files IVU, runs payroll, or has recurring obligations, we can take the calendar off your hands and keep the business current month to month.">Si tu negocio radica IVU, corre nómina o tiene obligaciones recurrentes, podemos encargarnos del calendario y mantener el negocio al día mes a mes — no solo recordártelo.</p>
-      </div>
-      <div class="calendar-cta-actions">
-        <a href="/contabilidad-mensual-corporaciones/" class="btn btn-light" data-track-section="calendario_cta" data-track-label="cta_calendario_mensual" data-en-html="See monthly accounting <span class=&quot;arr&quot;></span>">Ver contabilidad mensual <span class="arr"></span></a>
-        <a href="/contable-en-puerto-rico/" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="calendario_cta" data-track-label="cta_calendario_contable" data-en="Talk about my business">Hablar sobre mi negocio</a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -421,6 +424,6 @@
 
 
 <script src="/assets/js/tax-calendar-pr-rules.min.js?v=2027-04"></script>
-<script defer src="/assets/js/main.min.js?v=2027-04"></script>
+<script defer src="/assets/js/main.min.js?v=2027-10"></script>
 </body>
 </html>

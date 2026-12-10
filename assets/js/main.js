@@ -385,12 +385,12 @@
     const els = {
       nextTitle: document.getElementById('calendarNextTitle'),
       nextDate: document.getElementById('calendarNextDate'),
+      nextAgency: document.getElementById('calendarNextAgency'),
       next7: document.getElementById('calendarNext7'),
       next30: document.getElementById('calendarNext30'),
       thisMonth: document.getElementById('calendarThisMonth'),
       requiresReview: document.getElementById('calendarRequiresReview'),
       pendingSources: document.getElementById('calendarPendingSources'),
-      agencySummary: document.getElementById('calendarAgencySummary'),
       monthLabel: document.getElementById('calendarMonthLabel'),
       monthGrid: document.getElementById('calendarMonthGrid'),
       dayDetail: document.getElementById('calendarDayDetail'),
@@ -401,18 +401,20 @@
       tableSearch: document.getElementById('calendarTableSearch'),
       prevMonth: document.getElementById('calendarPrevMonth'),
       nextMonth: document.getElementById('calendarNextMonth'),
-      expandToggle: document.getElementById('calendarExpandToggle'),
-      filters: document.querySelectorAll('[data-calendar-filter]'),
-      rangeButtons: document.querySelectorAll('[data-agenda-range]'),
+      today: document.getElementById('calendarToday'),
+      taxpayer: document.getElementById('calendarTaxpayer'),
+      agency: document.getElementById('calendarAgency'),
+      views: root.querySelectorAll('[data-calendar-view-button]'),
+      rangeButtons: root.querySelectorAll('[data-agenda-range]'),
     };
 
     const state = {
       today: startOfDay(new Date()),
       viewDate: startOfDay(new Date()),
-      activeFilter: 'all',
+      taxpayer: 'all',
+      agency: 'all',
       agendaRange: '7',
       tableSearch: '',
-      isExpanded: false,
       selectedDayKey: '',
     };
 
@@ -587,18 +589,6 @@
     function labelForEvent(event) { return event.title; }
     function appliesLabel(item) { return item.appliesTo.join(' · '); }
 
-    function shortTitle(title) {
-      return title
-        .replace(' — ', ' ')
-        .replace('Planilla ', '')
-        .replace('Depósito ', '')
-        .replace('Contribución ', 'Contr. ')
-        .replace('Hacienda PR', 'Hacienda')
-        .replace('Federal', 'Fed.')
-        .replace('Annual ', '')
-        .slice(0, 44);
-    }
-
     function reviewMark(item) {
       return '';
     }
@@ -648,14 +638,14 @@
     function getFilteredRules() {
       return taxCalendarRules
         .map(function(rule){ return annualFilingRule(rule, state.viewDate.getFullYear()) || rule; })
-        .filter(function(rule){ return ruleMatchesFilter(rule, state.activeFilter); });
+        .filter(function(rule){ return ruleMatchesFilter(rule, state.taxpayer) && ruleMatchesFilter(rule, state.agency); });
     }
 
     function getFilteredEvents() {
       const year = state.viewDate.getFullYear();
       const years = [year - 1, year, year + 1];
       return years.flatMap(function(y){ return generateEventsForYear(y, taxCalendarRules); })
-        .filter(function(event){ return eventMatchesFilter(event, state.activeFilter); });
+        .filter(function(event){ return eventMatchesFilter(event, state.taxpayer) && eventMatchesFilter(event, state.agency); });
     }
 
     function filterByAgendaRange(events) {
@@ -685,9 +675,6 @@
       const next7 = upcoming.filter(function(event){ return event.daysRemaining <= 7; }).length;
       const next30 = upcoming.filter(function(event){ return event.daysRemaining <= 30; }).length;
       const thisMonth = events.filter(function(event){ return event.dueDate.getFullYear() === state.today.getFullYear() && event.dueDate.getMonth() === state.today.getMonth(); });
-      const agencyCounts = thisMonth.reduce(function(map, event){ map[event.agency] = (map[event.agency] || 0) + 1; return map; }, {});
-      const topAgency = Object.keys(agencyCounts).sort(function(a, b){ return agencyCounts[b] - agencyCounts[a]; })[0];
-
       els.nextTitle.textContent = next ? labelForEvent(next) : (getCurrentLang() === 'en' ? 'No upcoming deadlines' : 'Sin próximos vencimientos');
       els.nextDate.textContent = next ? formatDate(next.dueDate) + ' · ' + daysLabel(next.daysRemaining) : '—';
       els.next7.textContent = next7;
@@ -695,7 +682,10 @@
       els.thisMonth.textContent = thisMonth.length;
       if (els.requiresReview) els.requiresReview.textContent = rules.filter(function(rule){ return rule.requiresReview; }).length;
       if (els.pendingSources) els.pendingSources.textContent = rules.filter(function(rule){ return rule.sourceStatus !== 'confirmed'; }).length;
-      els.agencySummary.textContent = topAgency || (getCurrentLang() === 'en' ? 'No obligations this month' : 'Sin obligaciones este mes');
+      if (els.nextAgency) {
+        els.nextAgency.hidden = !next;
+        els.nextAgency.textContent = next ? next.agency : '';
+      }
     }
 
     function renderMonth(events) {
@@ -709,21 +699,46 @@
       for (let i = 0; i < leadingDays; i++) cells.push({ muted: true });
       for (let day = 1; day <= daysInMonth; day++) cells.push({ day: day, date: new Date(year, month, day) });
       while (cells.length % 7 !== 0) cells.push({ muted: true });
-      els.monthGrid.innerHTML = cells.map(function(cell){
-        if (cell.muted) return '<div class="calendar-day is-muted" aria-hidden="true"></div>';
-        const dayEvents = events.filter(function(event){ return event.dueDate.getFullYear() === year && event.dueDate.getMonth() === month && event.dueDate.getDate() === cell.day; });
-        const isToday = cell.date.getTime() === state.today.getTime();
+      const lang = getCurrentLang();
+      const focusedDay = els.monthGrid.contains(document.activeElement) ? document.activeElement.getAttribute('data-calendar-day') : null;
+      const fragment = document.createDocumentFragment();
+      cells.forEach(function(cell){
+        if (cell.muted) {
+          const empty = document.createElement('div');
+          empty.className = 'calendar-cell';
+          empty.style.background = 'var(--paper)';
+          empty.setAttribute('aria-hidden', 'true');
+          fragment.appendChild(empty);
+          return;
+        }
+        const count = events.filter(function(event){ return event.dueDate.getFullYear() === year && event.dueDate.getMonth() === month && event.dueDate.getDate() === cell.day; }).length;
         const dayKey = year + '-' + (month + 1) + '-' + cell.day;
-        const visibleEvents = dayEvents.slice(0, 2);
-        const moreCount = Math.max(0, dayEvents.length - visibleEvents.length);
-        return '<div class="calendar-day' + (isToday ? ' is-today' : '') + (state.selectedDayKey === dayKey ? ' is-selected' : '') + '" data-calendar-day="' + dayKey + '">' +
-          '<div class="calendar-day-num"><span>' + cell.day + '</span></div>' +
-          visibleEvents.map(function(event){
-            return '<div class="calendar-event-pill"><span>' + shortTitle(labelForEvent(event)) + reviewMark(event) + '</span><span class="agency">' + event.agency + '</span></div>';
-          }).join('') +
-          (moreCount ? '<button type="button" class="calendar-more-pill" data-calendar-day="' + dayKey + '">+' + moreCount + ' ' + (getCurrentLang() === 'en' ? 'more' : 'más') + '</button>' : '') +
-        '</div>';
-      }).join('');
+        const selected = state.selectedDayKey === dayKey;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'calendar-cell' + (cell.date.getTime() === state.today.getTime() ? ' is-today' : '') + (selected ? ' is-selected' : '');
+        button.setAttribute('data-calendar-day', dayKey);
+        button.setAttribute('aria-controls', 'calendarDayDetail');
+        button.setAttribute('aria-pressed', String(selected));
+        if (cell.date.getTime() === state.today.getTime()) button.setAttribute('aria-current', 'date');
+        const obligationLabel = lang === 'en' ? (count === 1 ? 'deadline' : 'deadlines') : (count === 1 ? 'vencimiento' : 'vencimientos');
+        button.setAttribute('aria-label', formatDate(cell.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + count + ' ' + obligationLabel);
+        const number = document.createElement('strong');
+        number.textContent = cell.day;
+        button.appendChild(number);
+        if (count) {
+          const dot = document.createElement('span');
+          dot.className = 'calendar-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          button.appendChild(dot);
+        }
+        fragment.appendChild(button);
+      });
+      els.monthGrid.replaceChildren(fragment);
+      if (focusedDay) {
+        const nextFocus = els.monthGrid.querySelector('[data-calendar-day="' + focusedDay + '"]');
+        if (nextFocus) nextFocus.focus({ preventScroll: true });
+      }
       renderDayDetail(events);
     }
 
@@ -739,28 +754,29 @@
       const dayEvents = events.filter(function(event){
         return event.dueDate.getFullYear() === parts[0] && event.dueDate.getMonth() === parts[1] - 1 && event.dueDate.getDate() === parts[2];
       });
-      if (!dayEvents.length) {
-        els.dayDetail.hidden = true;
-        els.dayDetail.innerHTML = '';
-        return;
-      }
       els.dayDetail.hidden = false;
+      const empty = getCurrentLang() === 'en'
+        ? 'No deadlines for this day and these filters.'
+        : 'No hay vencimientos para este día con estos filtros.';
       els.dayDetail.innerHTML = '<div class="calendar-day-detail-head">' +
         '<div><span class="section-tag">' + (getCurrentLang() === 'en' ? 'Day detail' : 'Detalle del día') + '</span><h3>' + formatDate(selectedDate, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</h3></div>' +
         '<button type="button" id="calendarCloseDayDetail">' + (getCurrentLang() === 'en' ? 'Close' : 'Cerrar') + '</button>' +
       '</div>' +
-      '<div class="calendar-day-detail-list">' + dayEvents.map(function(event){
+      (!dayEvents.length ? '<p>' + empty + '</p>' : '<div class="calendar-day-detail-list">' + dayEvents.map(function(event){
         return '<article class="calendar-day-detail-item">' +
           '<h4>' + labelForEvent(event) + reviewMark(event) + '</h4>' +
           '<div class="deadline-meta"><span>' + event.agency + '</span><span>' + appliesLabel(event) + '</span><span>' + frequencyLabel(event.frequency) + '</span></div>' +
           '<p>' + event.dueRuleText + '</p>' +
         '</article>';
-      }).join('') + '</div>';
+      }).join('') + '</div>');
       const close = document.getElementById('calendarCloseDayDetail');
       if (close) {
         close.addEventListener('click', function(){
+          const dayKey = state.selectedDayKey;
           state.selectedDayKey = '';
           renderCalendar();
+          const previous = els.monthGrid.querySelector('[data-calendar-day="' + dayKey + '"]');
+          if (previous) previous.focus({ preventScroll: true });
         });
       }
     }
@@ -850,11 +866,6 @@
     function renderCalendar() {
       const rules = getFilteredRules();
       const events = getFilteredEvents();
-      if (els.expandToggle) {
-        els.expandToggle.textContent = state.isExpanded
-          ? (getCurrentLang() === 'en' ? 'Restore view' : 'Restaurar vista')
-          : (getCurrentLang() === 'en' ? 'Expand calendar' : 'Expandir calendario');
-      }
       renderDashboard(events, rules);
       renderMonth(events);
       renderAgenda(events);
@@ -863,18 +874,42 @@
       renderValidationStatus();
     }
 
-    els.filters.forEach(function(button){
-      button.addEventListener('click', function(){
-        state.activeFilter = button.getAttribute('data-calendar-filter');
-        els.filters.forEach(function(btn){ btn.classList.toggle('active', btn === button); });
+    [els.taxpayer, els.agency].forEach(function(select){
+      if (!select) return;
+      select.addEventListener('change', function(){
+        state.taxpayer = els.taxpayer.value;
+        state.agency = els.agency.value;
         renderCalendar();
       });
     });
 
+    function setCalendarView(view) {
+      root.setAttribute('data-calendar-view', view);
+      els.views.forEach(function(button){
+        const selected = button.getAttribute('data-calendar-view-button') === view;
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
+    function revealCalendarAnchor() {
+      if (location.hash === '#proximos-vencimientos') setCalendarView('agenda');
+      if (location.hash === '#calendario-mensual') setCalendarView('calendar');
+      if (location.hash === '#proximos-vencimientos' || location.hash === '#calendario-mensual') {
+        const panel = document.getElementById(location.hash.slice(1));
+        if (panel) panel.scrollIntoView();
+      }
+    }
+    els.views.forEach(function(button){
+      button.addEventListener('click', function(){ setCalendarView(button.getAttribute('data-calendar-view-button')); });
+    });
+    window.addEventListener('hashchange', revealCalendarAnchor);
+
     els.rangeButtons.forEach(function(button){
       button.addEventListener('click', function(){
         state.agendaRange = button.getAttribute('data-agenda-range');
-        els.rangeButtons.forEach(function(btn){ btn.classList.toggle('active', btn === button); });
+        els.rangeButtons.forEach(function(btn){
+          btn.classList.toggle('active', btn === button);
+          btn.setAttribute('aria-pressed', String(btn === button));
+        });
         renderCalendar();
       });
     });
@@ -895,26 +930,27 @@
       });
     }
 
-    if (els.expandToggle) {
-      els.expandToggle.addEventListener('click', function(){
-        state.isExpanded = !state.isExpanded;
-        root.classList.toggle('calendar-expanded', state.isExpanded);
-        els.expandToggle.setAttribute('aria-expanded', state.isExpanded ? 'true' : 'false');
-        els.expandToggle.textContent = state.isExpanded
-          ? (getCurrentLang() === 'en' ? 'Restore view' : 'Restaurar vista')
-          : (getCurrentLang() === 'en' ? 'Expand calendar' : 'Expandir calendario');
+    if (els.today) {
+      els.today.addEventListener('click', function(){
+        state.viewDate = startOfDay(state.today);
+        state.selectedDayKey = state.today.getFullYear() + '-' + (state.today.getMonth() + 1) + '-' + state.today.getDate();
+        renderCalendar();
       });
     }
 
     els.prevMonth.addEventListener('click', function(){
       state.viewDate = startOfDay(new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() - 1, 1));
+      state.selectedDayKey = '';
       renderCalendar();
     });
     els.nextMonth.addEventListener('click', function(){
       state.viewDate = startOfDay(new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() + 1, 1));
+      state.selectedDayKey = '';
       renderCalendar();
     });
 
+    state.selectedDayKey = state.today.getFullYear() + '-' + (state.today.getMonth() + 1) + '-' + state.today.getDate();
+    revealCalendarAnchor();
     document.addEventListener('sl:langchange', renderCalendar);
     renderCalendar();
   })();
