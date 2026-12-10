@@ -183,3 +183,7 @@ Para actualizar cualquier dato recurrente:
 ---
 
 *SL Accounting Services PR · Puerto Rico · 2026*
+
+## Pruebas de regresión
+
+El sitio no necesita dependencias para funcionar. Ver [comandos y alcance de las pruebas](_tests/README.md) para validar el código y repetir las comprobaciones de navegador contra la web publicada.

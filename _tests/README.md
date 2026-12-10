@@ -1,0 +1,43 @@
+# Pruebas de regresión de accountingsl.com
+
+El sitio sigue siendo estático, sin dependencias de ejecución. Los tests no envían consultas, clics de WhatsApp ni datos a Analytics. Para las pruebas en navegador se bloquean conexiones a terceros; se comprueban los eventos con una captura local.
+
+## Validación rápida
+
+Desde la raíz, con Node 20 o posterior:
+
+```sh
+node --test _tests/regression-static.test.cjs
+```
+
+Valida las reglas publicadas frente a la fuente, retención de servicios, concordancia de FAQ visible/JSON-LD, integridad de fechas y variantes del blog, y los controles de Planillas.
+
+## Navegador: 390 y 1440 px
+
+Instala Playwright fuera del repositorio y sirve el sitio. En dos terminales:
+
+```sh
+python3 -m http.server 4185 --bind 127.0.0.1
+```
+
+```sh
+TEST_DEPS="$(mktemp -d)"
+npm install --prefix "$TEST_DEPS" playwright@1.62.1
+"$TEST_DEPS/node_modules/.bin/playwright" install chromium
+NODE_PATH="$TEST_DEPS/node_modules" node _tests/regression-browser.cjs
+```
+
+El recorrido cubre el calendario completo, sus filtros y navegación de año, el idioma de la página de Planillas y sus enlaces, las categorías de WhatsApp las traducciones reales de los artículos, el archivo del popup, el teclado del menú móvil y los enlaces de captación. No valida feriados ni reglas de ajustes, ni presenta un clic como un mensaje enviado.
+
+## Réplica contra producción
+
+Después de cada despliegue, repite contra lo que sirve el dominio público:
+
+```sh
+NODE_PATH="$TEST_DEPS/node_modules" SL_ORIGIN=https://accountingsl.com \
+  SL_VERIFY=<sha-corto> node _tests/regression-browser.cjs
+```
+
+Usa `SL_GROUPS=calendar,agenda,analytics,landing,blog,promo,menu,links` para acotar el recorrido. Si Chromium no puede alcanzar el proxy, `SL_CURL_REPLAY=1` ejecuta en Chromium las respuestas HTTP obtenidas directamente del dominio. No sustituye archivos de producción por copias locales. También se pueden comparar por SHA o byte a byte los archivos publicados con el commit probado.
+
+Estos archivos son evidencia reproducible en GitHub. No se modificaron la configuración de despliegue, los permisos de Actions ni la configuración de Analytics.
