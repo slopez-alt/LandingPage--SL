@@ -29,6 +29,8 @@ def lastmod(path: Path) -> str:
 # (ruta URL, archivo, prioridad, changefreq)
 STATIC = [
     ("/",                                                "index.html",                                              "1.0",  "monthly"),
+    ("/planillas-puerto-rico/",                          "planillas-puerto-rico/index.html",                           "0.9", "monthly"),
+    ("/contable-en-caguas/",                             "contable-en-caguas/index.html",                              "0.85", "monthly"),
     ("/servicios/",                                      "servicios/index.html",                                    "0.9",  "monthly"),
     ("/contabilidad-mensual-corporaciones/",             "contabilidad-mensual-corporaciones/index.html",           "0.9",  "monthly"),
     ("/clientes-atrasados/",                             "clientes-atrasados/index.html",                           "0.85", "monthly"),
