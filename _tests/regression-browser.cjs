@@ -81,6 +81,12 @@ async function run() {
           assert.equal(geometry.overflow,false);
           if (!small) assert.ok(geometry.view/(geometry.view+geometry.agenda) > .68 && geometry.view/(geometry.view+geometry.agenda) < .72);
           assert.equal(await page.locator('#proximos-vencimientos').isVisible(), !small);
+          assert.equal(await page.locator('.calendar-folio-mark').count(),1);
+          await page.emulateMedia({reducedMotion:'reduce'});
+          await page.locator('#calendarPrevMonth').click();
+          assert.equal(await page.locator('#calendarMonthGrid').evaluate(el=>el.getAnimations().length),0);
+          await page.locator('#calendarNextMonth').click();
+
           await page.locator('[data-calendar-day="2027-7-20"]').click();
           assert.match(await page.locator('#calendarDayDetail').innerText(),/IVU/);
           await page.locator('#calendarCloseDayDetail').click();

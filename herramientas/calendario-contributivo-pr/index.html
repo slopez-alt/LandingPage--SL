@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/geist-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/css/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/styles.min.css"></noscript>
-<link rel="stylesheet" href="/assets/css/tax-calendar-ui.css?v=2">
+<link rel="stylesheet" href="/assets/css/tax-calendar-ui.css?v=3">
 <style>
   /* CSS crítico inline para renderizado inmediato sin FOUC */
   *,*::before,*::after{box-sizing:border-box}
@@ -152,8 +152,14 @@
 
 <section class="calendar-intro">
   <div class="container">
-    <span class="tool-kicker" data-en="2027 filing season · Tax year 2026">Temporada 2027 · Año contributivo 2026</span>
-    <h1 data-en="PR Tax Calendar 2027">Calendario contributivo 2027 — Puerto Rico</h1>
+    <div class="calendar-intro-copy">
+      <span class="tool-kicker" data-en="2027 filing season · Tax year 2026">Temporada 2027 · Año contributivo 2026</span>
+      <h1 data-en="PR Tax Calendar 2027">Calendario contributivo 2027 — Puerto Rico</h1>
+    </div>
+    <svg class="calendar-folio-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+      <path d="M8 41V8h24l8 8v25H8Z M32 8v8h8 M13 13h10 M13 18h11 M13 23h21 M13 29h13 M13 35h20" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M8 38v3h3 M37 41h3v-3 M30 29l2 2 5-6" stroke="currentColor" stroke-width="2"/>
+    </svg>
   </div>
 </section>
 
@@ -162,7 +168,10 @@
   <div class="container">
     <div class="calendar-dashboard">
       <article class="calendar-metric calendar-metric-featured">
-        <span class="calendar-metric-label" data-en="Next deadline">Próximo vencimiento</span>
+        <div class="calendar-feature-heading">
+          <svg aria-hidden="true" viewBox="0 0 22 22" fill="none"><path d="M4 4h12l2 2v12H4V4Z M7 1.5v5 M14.5 1.5v5 M4 8.5h14 M8 14l2 2 4-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+          <span class="calendar-metric-label" data-en="Next deadline">Próximo vencimiento</span>
+        </div>
         <strong id="calendarNextTitle">—</strong>
         <div class="calendar-feature-meta"><small id="calendarNextDate">—</small><small id="calendarNextAgency" hidden></small></div>
       </article>
@@ -217,9 +226,9 @@
         <div class="calendar-panel-head">
           <h2 id="calendarMonthLabel" aria-live="polite">—</h2>
           <div class="calendar-nav-controls">
-            <button type="button" id="calendarPrevMonth" aria-label="Mes anterior / Previous month">‹</button>
+            <button type="button" id="calendarPrevMonth" aria-label="Mes anterior / Previous month"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M11.5 4 6 10l5.5 6 M6 10h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
             <button type="button" id="calendarToday" data-en="Today">Hoy</button>
-            <button type="button" id="calendarNextMonth" aria-label="Mes siguiente / Next month">›</button>
+            <button type="button" id="calendarNextMonth" aria-label="Mes siguiente / Next month"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M8.5 4l5.5 6-5.5 6 M14 10H4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
           </div>
         </div>
         <div class="calendar-weekdays" aria-hidden="true">
@@ -421,18 +430,8 @@
   </div>
 </footer>
 
-<!-- ============ WHATSAPP FLOATING ============ -->
-<a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
-  <span class="ico">
-    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.27-.1-.46-.15-.66.15-.2.3-.76.95-.93 1.15-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.34.46-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.58-.9-2.17-.24-.58-.49-.5-.66-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.03 1-1.03 2.44 0 1.44 1.06 2.83 1.21 3.03.15.2 2.09 3.18 5.06 4.46.71.3 1.26.48 1.69.62.71.22 1.35.19 1.86.12.57-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.27-.2-.57-.35z" fill="#fff"/><path d="M20.5 3.5C18.3 1.3 15.3.1 12.1.1 5.5.1.2 5.5.2 12.1c0 2.1.55 4.16 1.6 5.97L0 24l6.1-1.6c1.75.95 3.72 1.45 5.73 1.45h.01c6.59 0 11.97-5.36 11.97-11.95 0-3.2-1.24-6.2-3.31-8.4zm-8.4 18.4h-.01c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-3.79.99 1.01-3.7-.24-.38c-1-1.6-1.54-3.45-1.54-5.34 0-5.55 4.52-10.06 10.07-10.06 2.7 0 5.22 1.05 7.13 2.96 1.9 1.9 2.95 4.43 2.94 7.12 0 5.55-4.52 10.04-10.1 10.04z" fill="#fff"/></svg>
-  </span>
-  <span class="lbl-long" data-en="Chat on WhatsApp">Escríbenos por WhatsApp</span>
-  <span class="lbl-short">WhatsApp</span>
-</a>
-
-
 <script src="/assets/js/tax-calendar-pr-rules.min.js?v=2027-04"></script>
 <script defer src="/assets/js/tax-calendar-ics.js?v=1"></script>
-<script defer src="/assets/js/main.min.js?v=2027-12"></script>
+<script defer src="/assets/js/main.min.js?v=2027-13"></script>
 </body>
 </html>

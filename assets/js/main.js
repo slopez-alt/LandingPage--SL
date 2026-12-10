@@ -949,12 +949,25 @@
       });
     });
 
-    function setCalendarView(view) {
+    const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let panelMotion;
+    function animatePanel(target, direction) {
+      if (!target || calmMotion.matches || typeof target.animate !== 'function') return;
+      if (panelMotion) panelMotion.cancel();
+      panelMotion = target.animate([
+        { opacity: .72, transform: direction ? 'translateX(' + (direction * 7) + 'px)' : 'translateY(3px)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 155, easing: 'cubic-bezier(.23,.68,.35,1)' });
+    }
+    function setCalendarView(view, animate) {
       root.setAttribute('data-calendar-view', view);
       els.views.forEach(function(button){
         const selected = button.getAttribute('data-calendar-view-button') === view;
         button.setAttribute('aria-pressed', String(selected));
       });
+      if (animate && window.matchMedia('(max-width: 820px)').matches) {
+        animatePanel(document.getElementById(view === 'agenda' ? 'proximos-vencimientos' : 'calendario-mensual'), 0);
+      }
     }
     function revealCalendarAnchor() {
       if (location.hash === '#proximos-vencimientos') setCalendarView('agenda');
@@ -967,7 +980,7 @@
     els.views.forEach(function(button){
       button.addEventListener('click', function(){
         viewPreference = button.getAttribute('data-calendar-view-button');
-        setCalendarView(viewPreference);
+        setCalendarView(viewPreference, true);
         saveDisplayPreferences();
       });
     });
@@ -1023,11 +1036,13 @@
       state.viewDate = startOfDay(new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() - 1, 1));
       state.selectedDayKey = '';
       renderCalendar();
+      animatePanel(els.monthGrid, -1);
     });
     els.nextMonth.addEventListener('click', function(){
       state.viewDate = startOfDay(new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() + 1, 1));
       state.selectedDayKey = '';
       renderCalendar();
+      animatePanel(els.monthGrid, 1);
     });
 
     state.selectedDayKey = state.today.getFullYear() + '-' + (state.today.getMonth() + 1) + '-' + state.today.getDate();

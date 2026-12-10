@@ -62,7 +62,7 @@
 .tax-calendar-workspace .calendar-agenda { top: 76px; max-height: min(75vh, 580px); }
 .tax-calendar-workspace .calendar-panel-head { align-items: center; gap: 8px; margin-bottom: 9px; }
 .tax-calendar-workspace .calendar-panel-head h2 {
-  margin: 0; font-size: clamp(21px, 2.4vw, 33px); line-height: 1.05; text-transform: capitalize;
+  margin: 0; font-size: clamp(21px, 2.4vw, 33px); line-height: 1.05; text-transform: none;
 }
 .tax-calendar-workspace .calendar-nav-controls { gap: 4px; }
 .tax-calendar-workspace .calendar-nav-controls button {
@@ -154,3 +154,63 @@
 @media (max-width: 820px) {
   .calendar-export { align-items:flex-start; flex-direction:column; gap:8px; }
 }
+
+/* SL filing ledger: numbered days, a gold filing mark and quiet linework. */
+.calendar-intro > .container { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+.calendar-intro .calendar-intro-copy { min-width:0; }
+.calendar-intro .calendar-folio-mark { width:47px; height:auto; flex:0 0 auto; color:var(--gold-deep); margin-bottom:1px; }
+.tax-calendar-workspace .calendar-metric-featured {
+  position:relative; overflow:hidden; box-shadow:inset 3px 0 var(--gold);
+  background-color:var(--navy);
+  background-image:linear-gradient(118deg, transparent 77%, rgba(229,200,150,.12) 77.2%, transparent 77.45%),
+    linear-gradient(118deg, transparent 86%, rgba(229,200,150,.16) 86.2%, transparent 86.45%);
+}
+.calendar-feature-heading { display:flex; align-items:center; gap:6px; }
+.calendar-feature-heading svg { width:19px; height:19px; color:#e3c895; flex:0 0 auto; }
+.tax-calendar-workspace .calendar-metric:not(.calendar-metric-featured) {
+  border-top-color:var(--gold-deep); border-top-width:2px;
+}
+.tax-calendar-workspace .calendar-metric:not(.calendar-metric-featured) strong {
+  font-variant-numeric:tabular-nums; line-height:1;
+}
+.tax-calendar-workspace .calendar-filterbar select {
+  appearance:none; padding-inline:9px 30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6h2l3 3 3-3h2' fill='none' stroke='%23694f28' stroke-width='1.35'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-size:16px; background-position:right 8px center;
+}
+.tax-calendar-workspace .calendar-panel-head h2 { letter-spacing:-.02em; }
+.tax-calendar-workspace .calendar-nav-controls button { display:grid; place-items:center; }
+.tax-calendar-workspace .calendar-nav-controls button svg { width:19px; height:19px; }
+.tax-calendar-workspace .calendar-nav-controls button:active { border-color:var(--gold-deep); background:var(--ivory); }
+.tax-calendar-workspace .calendar-weekdays { border-top-color:var(--gold-deep); }
+.tax-calendar-workspace .calendar-cell { transition:background-color 125ms ease, color 125ms ease; }
+.tax-calendar-workspace .calendar-cell strong { font-variant-numeric:tabular-nums; }
+.tax-calendar-workspace .calendar-cell.is-selected { background:var(--navy); color:#fff; }
+.tax-calendar-workspace .calendar-cell.is-selected:not(:disabled):hover { background:var(--navy); }
+.tax-calendar-workspace .calendar-cell.is-selected::after {
+  content:""; position:absolute; inset:4px auto auto 4px; width:7px; height:7px;
+  border-top:1px solid #edce99; border-left:1px solid #edce99; pointer-events:none;
+}
+.tax-calendar-workspace .calendar-dot { border-radius:1px; width:6px; height:6px; transform:rotate(45deg); }
+.tax-calendar-workspace .calendar-cell .calendar-dot { bottom:5px; }
+.tax-calendar-workspace .calendar-agenda #deadlineList { border-left:1px solid var(--line); padding-left:7px; }
+.tax-calendar-workspace .calendar-agenda .deadline-card {
+  border:0; border-bottom:1px solid var(--line); border-radius:2px; box-shadow:inset 2px 0 var(--gold);
+}
+.tax-calendar-workspace .calendar-day-detail { border-top:2px solid var(--gold-deep); }
+@media (max-width: 820px) {
+  .calendar-intro .calendar-folio-mark { width:33px; }
+  .calendar-intro > .container { gap:8px; }
+  .tax-calendar-workspace .calendar-filterbar select { padding-inline:5px 20px; background-size:13px; background-position:right 4px center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tax-calendar-workspace *, .tax-calendar-workspace *::before, .tax-calendar-workspace *::after {
+    animation-duration:.001ms!important; transition-duration:.001ms!important;
+  }
+}
+
+@media (min-width: 821px) {
+  .calendar-intro { padding-top: clamp(25px,3vw,38px); }
+  .calendar-intro h1 { max-width: none; font-size: clamp(35px,3.35vw,49px); }
+}
+.tax-calendar-workspace #calendarMonthLabel::first-letter { text-transform: uppercase; }
