@@ -102,7 +102,9 @@ def update(path, raw):
     raw = raw[:header.start()]+new_header+raw[header.end():]
     if NAV_STYLE not in raw:
         raw = raw.replace('</head>', f'{NAV_STYLE}\n</head>',1)
-    raw = SCRIPT.sub('/assets/js/main.min.js?v=universal-contact-02',raw)
+    # A calculator-only bump expires the older contact message without refreshing unrelated pages.
+    version = 'relief-contact-01' if route == '/herramientas/calculadora-alivio-contributivo-2025/' else 'universal-contact-02'
+    raw = SCRIPT.sub(f'/assets/js/main.min.js?v={version}',raw)
 
     if 'class="sl-whatsapp-row"' not in raw:
         for found in ANCHOR.finditer(raw):

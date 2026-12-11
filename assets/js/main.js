@@ -430,20 +430,10 @@
       if (outputs.effectiveRateCurrent) outputs.effectiveRateCurrent.textContent = formatPercent(estimate.effectiveRateCurrent);
       if (outputs.effectiveRateProposed) outputs.effectiveRateProposed.textContent = formatPercent(estimate.effectiveRateProposed);
 
-      const lang = getCurrentLang();
-      const message = lang === 'en'
-        ? 'Hello, I completed the 2025 tax relief calculator. My approximate income is ' +
-          formatCurrency(estimate.grossIncome) +
-          ', filing status ' + estimate.filingStatusEnLabel +
-          ', dependents ' + estimate.dependents +
-          ', and the estimated relief was ' + formatCurrency(estimate.estimatedRelief) +
-          '. I want to validate whether it applies to my case.'
-        : 'Hola, completé la calculadora de alivio contributivo 2025. Mi ingreso aproximado es ' +
-          formatCurrency(estimate.grossIncome) +
-          ', estado civil ' + estimate.filingStatusLabel +
-          ', dependientes ' + estimate.dependents +
-          ', y el alivio estimado fue ' + formatCurrency(estimate.estimatedRelief) +
-          '. Quiero validar si aplica a mi caso.';
+      // An outbound contact link never receives form or estimate values.
+      const message = getCurrentLang() === 'en'
+        ? "Hello, I’d like guidance about the 2025 tax relief calculator."
+        : "Hola, me gustaría orientación sobre la calculadora de alivio contributivo 2025.";
       const href = 'https://wa.me/17879617041?text=' + encodeURIComponent(message);
       whatsappLinks.forEach(function(link){ link.href = href; });
     }
