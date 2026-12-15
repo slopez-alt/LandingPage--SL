@@ -1,0 +1,13 @@
+# Keep development-only files in the repository, not on the public Pages site.
+# Jekyll 3 replaces the default exclusion list, so preserve its defaults.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - docs/
+  - scripts/
+  - tracking-placeholder.md
