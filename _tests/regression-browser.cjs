@@ -191,7 +191,7 @@ async function run() {
         await toggle();
         assert.equal(await page.locator('html').getAttribute('lang'),'en');
         assert.match(await main.locator('h1').innerText(),/Tax return preparation/);
-        for(const t of ['Freelancers and professional services','When is my return due?','Do not send Social Security','request an initial assessment']){
+        for(const t of ['Freelancers and professional services','When is my return due?','Do not send Social Security','request a free evaluation']){
           assert.ok((await main.innerText()).toLowerCase().includes(t.toLowerCase()), t);
         }
         assert.match(new URL(await main.locator('a[href^="https://wa.me/"]').first().getAttribute('href')).searchParams.get('text'),/Hello|Hi/i);

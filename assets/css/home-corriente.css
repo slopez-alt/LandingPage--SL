@@ -340,3 +340,17 @@
 @media(max-width:650px){
  #sl-home-d section#situaciones,#sl-home-d section#servicios,#sl-home-d section#proceso{padding-block:clamp(31px,8.5vw,40px)!important}
 }
+
+/* Identity preview: let the founder and process use different editorial structures. */
+#sl-home-d .profile .split{align-items:center}
+#sl-home-d .profile .portrait{max-width:min(100%,320px)}
+#sl-home-d .profile .portrait img{display:block}
+#sl-home-d .process ol{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0 28px;
+}
+#sl-home-d .process ol>li{min-width:0;padding-block:14px;border-top:1px solid var(--line)}
+@media(max-width:650px){
+  #sl-home-d .profile .portrait{max-width:min(100%,235px)}
+  #sl-home-d .process ol{grid-template-columns:minmax(0,1fr)}
+}
