@@ -109,7 +109,7 @@
 <style>*,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:'Geist','Geist Fallback','Helvetica Neue',Helvetica,Arial,sans-serif;background:#F5F1E8;color:#1a2540} .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px} img{max-width:100%;height:auto} .brand-mark{width:32px} .brand-mark img{width:100%;height:auto;display:block}</style>
 <script defer src="https://tally.so/widgets/embed.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQFQZD4KT0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQFQZD4KT0',{page_title:document.title,page_location:window.location.href});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQFQZD4KT0',{page_title:document.title,page_location:window.location.origin + window.location.pathname});</script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
 <link rel="stylesheet" href="/assets/css/contact-routing.css?v=2">
 </head>
@@ -218,9 +218,9 @@
 <section style="padding:80px 0;background:var(--paper)">
 <div class="container">
 <div class="section-head" data-anim>
-<span class="section-tag">La oferta principal</span>
-<h2 class="section-title">Contabilidad mensual: qué incluye trabajar con nosotros</h2>
-<p class="lede">Una relación continua, no un servicio suelto. El alcance se ajusta al negocio, pero esto es lo que normalmente cubre.</p>
+<span class="section-tag" data-en="Recurring services">Servicios recurrentes</span>
+<h2 class="section-title" data-en="What does your business need help with each month?">¿Qué necesita atender tu negocio cada mes?</h2>
+<p class="lede" data-en="Start with what takes time each month: reconciling accounts, filing IVU, or handling payroll. Which services we cover depends on the package and your business.">Empieza por lo que te ocupa tiempo cada mes: conciliar cuentas, radicar el IVU o preparar la nómina. Lo que cubrimos depende del paquete y de tu negocio.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px" data-anim>
 <div style="padding:24px;background:var(--ivory);border:1px solid var(--line)">
@@ -245,15 +245,15 @@
 </div>
 <div style="padding:24px;background:var(--ivory);border:1px solid var(--line)">
 <h3 style="font-size:16px;font-weight:500;color:var(--ink);margin:0 0 10px">Respuesta a agencias</h3>
-<p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Si llega una carta de Hacienda o del IRS, la atendemos dentro de la relación mensual.</p>
+<p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="If Hacienda or the IRS sends you a notice, we review what the agency is asking for and whether the response is part of the agreed scope.">Si llega una carta de Hacienda o del IRS, revisamos qué pide la agencia y si atenderla forma parte del alcance acordado.</p>
 </div>
 </div>
 <div data-anim data-pricing-section="monthly_plans" style="padding:28px;background:var(--navy);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
 <div style="max-width:520px">
-<p style="font-size:15px;color:#fff;line-height:1.6;margin:0 0 6px;font-weight:500">Planes mensuales de $275, $425 y $695, según el volumen y complejidad del negocio</p>
-<p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.6;margin:0">Tres niveles: el inicial cubre libros y planilla anual; los superiores añaden IVU, nómina y seguimiento más amplio. Lo decimos por adelantado para que sepas dónde encaja tu negocio antes de invertir tiempo en una llamada.</p>
+<p style="font-size:15px;color:#fff;line-height:1.6;margin:0 0 6px;font-weight:500" data-en="Monthly plans start at $275, $425, and $695, depending on volume and complexity.">Planes mensuales desde $275, $425 y $695, según el volumen y la complejidad del negocio</p>
+<p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.6;margin:0" data-en="Compare which plans cover monthly IVU, payroll, and annual filings before requesting a quote.">Compara qué paquetes incluyen IVU mensual, nómina y radicaciones anuales antes de solicitar una cotización.</p>
 </div>
-<a href="/contabilidad-mensual-corporaciones/" class="btn btn-gold" data-track-section="contable_mensual" data-track-label="cta_contable_ver_paquetes">Ver los paquetes <span class="arr"></span></a>
+<a href="/contabilidad-mensual-corporaciones/" class="btn btn-gold" data-track-section="contable_mensual" data-track-label="cta_contable_ver_paquetes" data-en-html="Compare monthly accounting plans &lt;span class=&quot;arr&quot;&gt;&lt;/span&gt;">Comparar planes de contabilidad mensual <span class="arr"></span></a>
 </div>
 </div>
 </section>
@@ -391,7 +391,7 @@
         <p style="font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 20px">Dinos qué tipo de negocio tienes y qué necesitas resolver. Te respondemos en un día hábil con una orientación concreta — no con un catálogo de servicios.</p>
         <ul style="list-style:none;padding:0;margin:0 0 24px;font-size:14px;color:var(--muted);line-height:1.9">
           <li>· Evaluación sin costo y sin compromiso</li>
-          <li>· Respuesta en 1 día hábil</li>
+          <li data-en="Personal reply">Respuesta personal</li>
           <li>· Servicio remoto en toda la isla</li>
         </ul>
         <p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 20px">No incluyas números de seguro social ni documentos contributivos completos en este primer mensaje.</p>
@@ -570,7 +570,7 @@
 
 
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

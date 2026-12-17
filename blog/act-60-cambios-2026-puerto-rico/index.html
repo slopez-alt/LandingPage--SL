@@ -111,7 +111,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NQFQZD4KT0', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.origin + window.location.pathname
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
@@ -311,24 +311,7 @@
           </ul>
         </nav>
 
-        <div class="blog-sidebar-cta">
-          <p data-en="Questions about your situation?">¿Tienes dudas sobre otro servicio contributivo?</p>
-          <a href="/contacto/"
-             class="btn btn-gold"
-             data-track-event="cta_click"
-             data-track-section="blog_sidebar"
-             data-track-label="cta_sidebar"
-             data-en-html="Request a free evaluation &lt;span class=&quot;arr&quot;&gt;&lt;/span&gt;" data-sl-contact="general" data-sl-contact-location="sidebar">
-            Solicitar evaluación gratuita <span class="arr"></span>
-          </a>
-          <a href="https://wa.me/17879617041"
-             target="_blank"
-             rel="noopener"
-             class="blog-sidebar-wa"
-             data-en="or write via WhatsApp">
-            o escribe por WhatsApp
-          </a>
-        </div>
+
 
       </aside>
     </div>
@@ -338,12 +321,9 @@
 <!-- CTA FINAL -->
 <section style="padding:64px 0;background:var(--navy);text-align:center">
   <div class="container">
-    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en-html="Do you have questions about another tax service?<br><em>Request a free initial evaluation.</em>">¿Tienes dudas sobre otro servicio contributivo?<br><em>Solicita una evaluación inicial gratuita.</em></h2>
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en="Availability for new engagements">Disponibilidad para nuevos servicios</h2>
     <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="We are not currently accepting new clients under Act 60. For Act 14 inquiries, we assess the scope case by case.">Actualmente no aceptamos nuevos clientes bajo la Ley 60. Para consultas sobre la Ley 14, evaluamos el alcance según el caso.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html="Request a free evaluation &lt;span class=&quot;arr&quot;&gt;&lt;/span&gt;" data-sl-contact="general" data-sl-contact-location="article_cta">Solicitar evaluación gratuita <span class="arr"></span></a>
-      <a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_whatsapp" data-en-html='Write via WhatsApp <span class="arr"></span>'>Escribir por WhatsApp <span class="arr"></span></a>
-    </div>
+
   </div>
 </section>
 
@@ -453,7 +433,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

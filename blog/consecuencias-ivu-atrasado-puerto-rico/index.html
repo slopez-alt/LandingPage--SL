@@ -149,7 +149,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NQFQZD4KT0', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.origin + window.location.pathname
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
@@ -398,23 +398,7 @@
           </ul>
         </nav>
 
-        <div class="blog-sidebar-cta">
-          <p>¿Tu negocio radica IVU todos los meses?</p>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:-4px 0 14px;font-weight:400">Podemos encargarnos de la radicación mensual en SURI y de que no se vuelva a acumular.</p>
-          <a href="/contabilidad-mensual-corporaciones/"
-             class="btn btn-gold"
-             data-track-section="blog_sidebar"
-             data-track-label="cta_sidebar_ivu">
-            Ver contabilidad mensual <span class="arr"></span>
-          </a>
-          <a href="https://wa.me/17879617041?text=Hola%2C%20necesito%20ayuda%20para%20revisar%20IVU%20atrasado%20o%20multas%20de%20SURI."
-             target="_blank"
-             rel="noopener"
-             class="blog-sidebar-wa"
-             data-en="or write via WhatsApp">
-            o escribe por WhatsApp
-          </a>
-        </div>
+
 
       </aside>
     </div>
@@ -424,11 +408,11 @@
 <!-- CTA FINAL -->
 <section style="padding:64px 0;background:var(--navy);text-align:center">
   <div class="container">
-    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en-html="Do you have questions about your situation?<br><em>Request a free initial evaluation.</em>">¿Tienes dudas sobre tu situación?<br><em>Solicita una evaluación inicial gratuita.</em></h2>
-    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="If you are several months behind on IVU, tell us which returns are missing and whether Hacienda has sent you a notice. There is no obligation to proceed.">Si tienes varios meses de IVU atrasado, dinos qué periodos faltan y si Hacienda ya te notificó. La consulta inicial no te compromete.</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en="Which IVU returns are you missing?">¿Qué periodos de IVU te faltan?</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="For the first conversation, tell us which months are missing and whether you have received a notice.">Para la primera conversación basta con indicar los meses pendientes y si ya recibiste una notificación.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html='Review my compliance <span class="arr"></span>' data-sl-contact="late" data-sl-contact-location="article_cta">Revisar mi cumplimiento <span class="arr"></span></a>
-      <a href="https://wa.me/17879617041?text=Hola%2C%20necesito%20ayuda%20para%20revisar%20IVU%20atrasado%20o%20multas%20de%20SURI." target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_whatsapp" data-en-html='Write via WhatsApp <span class="arr"></span>'>Escribir por WhatsApp <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-sl-contact="late" data-sl-contact-location="article_cta" data-en="Ask about overdue IVU">Consultar sobre IVU atrasado</a>
+
     </div>
   </div>
 </section>
@@ -539,7 +523,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Private-prototype contact selector. No network, analytics or application launch on open. */
+/* Contact selector. Opens no external application until the visitor chooses a channel. */
 (() => {
   'use strict';
   const anchorSelector = 'a[href][data-sl-contact]';
@@ -20,6 +20,95 @@
       en: ['Overdue filing inquiry', 'Hi, I would like to request a review of overdue filings.'],
     },
   };
+  // All translations are fixed commercial requests, never visitor input.
+  const topics = {
+    payroll: ['Consulta de nómina','Hola, quisiera orientación sobre la nómina de mi negocio.','Payroll inquiry','Hi, I’d like to discuss payroll for my business.'],
+    ivu: ['Consulta sobre IVU','Hola, quisiera orientación sobre el IVU de mi negocio.','Puerto Rico sales tax inquiry','Hi, I’d like help reviewing my business’s Puerto Rico sales tax (IVU) needs.'],
+    startup: ['Consulta para un negocio nuevo','Hola, estoy comenzando un negocio y quisiera orientación sobre la contabilidad y los servicios que podría necesitar.','New business inquiry','Hi, I’m starting a business and would like to discuss what accounting support I may need.'],
+    closing: ['Consulta de cierre contable','Hola, quisiera identificar qué falta para cerrar los libros de mi negocio.','Bookkeeping close inquiry','Hi, I’d like to review what’s needed to close my business’s books.'],
+    entity: ['Consulta sobre estructura del negocio','Hola, quisiera revisar cómo la estructura de mi negocio afecta los servicios contables que necesito.','Business structure inquiry','Hi, I’d like to discuss how my business structure affects the accounting services I need.'],
+    'late-letter': ['Consulta sobre un aviso oficial','Hola, recibí un aviso y quisiera saber cómo coordinar una evaluación.','Agency notice inquiry','Hi, I received a notice and would like to arrange an initial review.'],
+    contractor: ['Consulta de trabajo por cuenta propia','Hola, trabajo por cuenta propia y quisiera orientación sobre mis necesidades contables.','Self-employed accounting inquiry','Hi, I’m self-employed and would like to discuss my accounting needs.'],
+    transition: ['Consulta para cambiar de contable','Hola, estoy considerando cambiar de contable. ¿Podemos evaluar cómo haríamos la transición?','Changing accountants','Hi, I’m considering changing accountants. Could we discuss how the transition would work?'],
+    calendar: ['Consulta sobre obligaciones recurrentes','Hola, vi el calendario contributivo y quisiera hablar sobre el seguimiento mensual de las obligaciones de mi negocio.','Business compliance inquiry','Hi, I saw your tax calendar and would like to discuss monthly support for my business.'],
+    tool: ['Consulta después de usar una herramienta','Hola, usé una herramienta del sitio y quisiera coordinar una evaluación.','Website tool follow-up','Hi, I used a tool on your website and would like to arrange an assessment.'],
+    local: ['Consulta de servicios en Puerto Rico','Hola, busco un contable en Puerto Rico y quisiera coordinar una evaluación.','Puerto Rico accounting inquiry','Hi, I’m looking for an accountant in Puerto Rico and would like to request an assessment.'],
+    withholding: ['Consulta sobre retenciones','Hola, quisiera revisar el manejo de las retenciones de mi negocio.','Puerto Rico withholding inquiry','Hi, I’d like to review how my business handles Puerto Rico tax withholding.'],
+    estimate: ['Consulta de contribución estimada','Hola, quisiera orientación sobre la contribución estimada.','Estimated tax inquiry','Hi, I’d like guidance on Puerto Rico estimated tax payments.'],
+    suri: ['Consulta sobre SURI','Hola, necesito orientación para revisar un asunto en SURI.','SURI inquiry','Hi, I’d like guidance with a matter in Puerto Rico’s SURI tax portal.'],
+    compliance: ['Consulta de cumplimiento mensual','Hola, quisiera orientación sobre el seguimiento mensual del IVU o las obligaciones de nómina de mi negocio.','Monthly compliance inquiry','Hi, I’d like to discuss monthly support with IVU or payroll obligations for my business.'],
+    advisory: ['Consulta para mi negocio','Hola, quisiera orientación contable para tomar una decisión sobre mi negocio.','Business advisory inquiry','Hi, I’d like accounting guidance on a decision for my business.'],
+    basic: ['Paquete Básico','Hola, me interesa el paquete Básico desde $275 al mes. ¿Podemos evaluar si le conviene a mi negocio?','Basic plan','Hi, I’m interested in the Basic plan, starting at $275 a month. Could we discuss whether it fits my business?'],
+    intermediate: ['Paquete Intermedio','Hola, me interesa el paquete Intermedio desde $425 al mes. Quisiera saber si cubre lo que necesita mi negocio.','Intermediate plan','Hi, I’m interested in the Intermediate plan, starting at $425 a month. I’d like to see if it covers what my business needs.'],
+    premium: ['Paquete Premium','Hola, me interesa el paquete Premium desde $695 al mes. Quisiera conversar sobre el alcance para mi negocio.','Premium plan','Hi, I’m interested in the Premium plan, starting at $695 a month. I’d like to discuss the scope for my business.'],
+  };
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const valid = key => own(topics,key) || own(service,key) ? key : '';
+  const tiers = new Set(['basic','intermediate','premium']);
+  const broad = {withholding:'monthly', payroll:'monthly', ivu:'monthly', closing:'monthly',
+    compliance:'monthly', calendar:'monthly', transition:'monthly', basic:'monthly', intermediate:'monthly', premium:'monthly',
+    estimate:'tax', 'late-letter':'late'};
+  const lang = () => /^en(?:-|$)/i.test(document.documentElement.lang) ? 'en' : 'es';
+  function copyFor(key, language) {
+    if (!topics[key]) return service[key][language];
+    return topics[key].slice(language === 'en' ? 2 : 0, language === 'en' ? 4 : 2);
+  }
+  const publicMethods = (subject,message) => ({
+    whatsapp: 'https://wa.me/17879617041?text=' + encodeURIComponent(message),
+    email: 'mailto:s.lopez@accountingsl.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message)
+  });
+  const onContact = /^\/contacto(?:\/|$)/.test(location.pathname);
+  function destinationContext() {
+    if (!onContact || !location.hash.startsWith('#solicitud?')) return '';
+    const query = new URLSearchParams(location.hash.slice('#solicitud?'.length));
+    return query.getAll('context').length === 1 ? valid(query.get('context')) : '';
+  }
+  function formContext() {
+    const key = destinationContext();
+    const box = document.getElementById('sl-contact-selection');
+    if (!box) return;
+    box.hidden = !key;
+    if (!key) {
+      for (const a of document.querySelectorAll('[data-sl-context-channel]')) {
+        if (a.dataset.slContextChannel === 'whatsapp') a.href = 'https://wa.me/17879617041';
+        if (a.dataset.slContextChannel === 'email') a.href = 'mailto:s.lopez@accountingsl.com';
+      }
+      return;
+    }
+    const [subject,message] = copyFor(key,lang());
+    const body = box.querySelector('[data-sl-shown-context]');
+    if (body) body.textContent = message;
+    const methods = publicMethods(subject,message);
+    for (const a of document.querySelectorAll('[data-sl-context-channel]')) {
+      if (own(methods,a.dataset.slContextChannel)) a.href = methods[a.dataset.slContextChannel];
+    }
+  }
+  function scrollForm() {
+    if (!destinationContext()) return;
+    document.getElementById('solicitud')?.scrollIntoView({block:'start'});
+  }
+  if (onContact) {
+    formContext();
+    document.addEventListener('sl:langchange',formContext);
+    window.addEventListener('hashchange', () => {formContext(); scrollForm();});
+    if (destinationContext()) {
+      if (document.readyState === 'complete') scrollForm();
+      else window.addEventListener('load',scrollForm,{once:true});
+    }
+  }
+  function pageContext(a) {
+    const area = a.dataset.slContactLocation;
+    if (['navigation','footer','header'].includes(area) && location.pathname.startsWith('/blog/')) return '';
+    const p = location.pathname;
+    if (p.startsWith('/contable-en-')) return 'local';
+    if (p.startsWith('/herramientas/calendario-contributivo-pr/')) return 'calendar';
+    if (p.startsWith('/herramientas/calculadora-')) return 'tool';
+    if (!p.startsWith('/blog/')) return '';
+    const slug = p.replace(/^\/blog\/(?:en\/)?/,'');
+    const parts = [['registro-negocio','startup'],['contribucion-estimada','estimate'],['entidad-conducto','entity'],
+      ['retencion-en-el-origen','withholding'],['ivu-atrasad','late'],['suri','suri']];
+    return parts.find(([fragment]) => slug.startsWith(fragment))?.[1] || '';
+  }
   const locations = new Set([
     'navigation','header','hero','service_card','services','routes','situations','pricing','sidebar',
     'article_cta','final_cta','contact_details','contact','footer','unclassified',
@@ -149,16 +238,17 @@
     status.textContent = t.copied;
   }
 
-  function show(trigger, intent, location) {
+  function show(trigger, context, location) {
+    const intent = broad[context] || (own(service,context) ? context : "general");
+    const tier = tiers.has(context) ? context : "";
     if (active) close(true);
-    const language = /^en(?:-|$)/i.test(document.documentElement.lang) ? 'en' : 'es';
+    const language = lang();
     const t = strings[language];
-    const [subject, message] = service[intent][language];
+    const [subject,message] = copyFor(context,language);
     const links = {
-      whatsapp: 'https://wa.me/17879617041?text=' + encodeURIComponent(message),
-      email: 'mailto:s.lopez@accountingsl.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message),
+      ...publicMethods(subject,message),
       phone: 'tel:+17879617041',
-      form: 'https://accountingsl.com/contacto/#solicitud',
+      form: context === 'general' ? '/contacto/#solicitud' : '/contacto/#solicitud?context=' + context + '&lang=' + language,
     };
     const device = classify();
     const preferred = device === 'phone' ? 'whatsapp' : device === 'desktop' ? 'email' : null;
@@ -195,7 +285,7 @@
       const a = el('a','sl-universal-contact-action',t[method]);
       a.href = links[method];
       if (method === 'whatsapp' || method === 'form') a.rel = 'noreferrer';
-      a.addEventListener('click', () => emit('sl:contact-method', { intent, location, method }));
+      a.addEventListener('click', () => emit('sl:contact-method', { intent, location, method, tier }));
       if (method === preferred) {
         item.classList.add('sl-universal-contact-preferred');
         const note = el('span','sl-universal-contact-preference',t.preferred);
@@ -256,7 +346,7 @@
     if (native) panel.showModal();
     else state.restoreInert = shieldPage(root);
     title.focus({ preventScroll: true });
-    emit('sl:contact-open', { intent, location, device });
+    emit('sl:contact-open', { intent, location, device, tier });
   }
 
   document.querySelectorAll(anchorSelector).forEach(a => a.setAttribute('aria-haspopup','dialog'));
@@ -265,11 +355,11 @@
     const a = event.target.closest?.(anchorSelector);
     const action = a?.dataset.slContact;
     if (!a || a.hasAttribute('download') || !(action === 'choose' || action === 'services' ||
-        Object.prototype.hasOwnProperty.call(service,action))) return;
+        valid(action))) return;
     const requested = action === 'choose' ? a.dataset.slContactIntent : action;
-    const intent = Object.prototype.hasOwnProperty.call(service,requested) ? requested : 'general';
+    const context = (tiers.has(a.dataset.slPackage) ? a.dataset.slPackage : "") || valid(a.dataset.slContactContext) || pageContext(a) || valid(requested) || 'general';
     const location = locations.has(a.dataset.slContactLocation) ? a.dataset.slContactLocation : 'unclassified';
     event.preventDefault();
-    show(a,intent,location);
+    show(a,context,location);
   });
 })();

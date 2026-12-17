@@ -149,7 +149,7 @@
 <noscript><link rel="stylesheet" href="/assets/css/styles.min.css"></noscript>
 <style>*,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:'Geist','Geist Fallback','Helvetica Neue',Helvetica,Arial,sans-serif;background:#F5F1E8;color:#1a2540} .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px} img{max-width:100%;height:auto} .brand-mark{width:32px} .brand-mark img{width:100%;height:auto;display:block}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQFQZD4KT0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQFQZD4KT0',{page_title:document.title,page_location:window.location.href});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQFQZD4KT0',{page_title:document.title,page_location:window.location.origin + window.location.pathname});</script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
 <link rel="stylesheet" href="/assets/css/contact-routing.css?v=2">
 </head>
@@ -245,17 +245,16 @@
           Para negocios pequeños que necesitan mantener sus libros organizados y cumplir con la planilla anual del negocio.
         </p>
         <ul class="biz-package-list">
-          <li data-en="Simple monthly bookkeeping">Bookkeeping mensual sencillo</li>
+          <li data-en="Simple monthly bookkeeping">Contabilidad mensual sencilla</li>
           <li data-en="Income and expense classification">Clasificación de ingresos y gastos</li>
-          <li data-en="Basic bank reconciliations">Reconciliaciones bancarias básicas</li>
+          <li data-en="Basic bank reconciliations">Conciliaciones bancarias básicas</li>
           <li data-en="Monthly reports">Reportes mensuales</li>
           <li data-en="Annual corporate or sole proprietor return">Planilla anual de corporación o negocio propio</li>
         </ul>
-        <a href="/contacto/" class="btn btn-ghost biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_basico" data-en-html='Request evaluation <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Solicitar evaluación <span class="arr"></span></a>
+        <a href="/contacto/" class="btn btn-ghost biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_basico" data-sl-package="basic" data-en-html='Ask about Basic <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Consultar por el Básico <span class="arr"></span></a>
       </article>
 
-      <article class="biz-package-card featured">
-        <div class="biz-package-badge" data-en="Most recommended">Más recomendado</div>
+      <article class="biz-package-card">
         <div class="biz-package-top">
           <span class="biz-package-kicker" data-en="Growth">Intermedio</span>
           <h3 data-en="Intermediate Package">Paquete Intermedio</h3>
@@ -275,7 +274,7 @@
           <li data-en="Municipal license tax">Patente municipal</li>
           <li data-en="Basic deadline tracking">Seguimiento básico de vencimientos</li>
         </ul>
-        <a href="/contacto/" class="btn btn-gold biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_intermedio" data-en-html='I want this package <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Quiero este paquete <span class="arr"></span></a>
+        <a href="/contacto/" class="btn btn-ghost biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_intermedio" data-sl-package="intermediate" data-en-html='Ask about Intermediate <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Consultar por el Intermedio <span class="arr"></span></a>
       </article>
 
       <article class="biz-package-card">
@@ -297,16 +296,22 @@
           <li data-en="Deadline alerts">Alertas de vencimientos</li>
           <li data-en="Priority support">Soporte prioritario</li>
         </ul>
-        <a href="/contacto/" class="btn btn-primary biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_premium" data-en-html='Schedule consultation <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Coordinar consulta <span class="arr"></span></a>
+        <a href="/contacto/" class="btn btn-ghost biz-package-btn" data-track-event="cta_click" data-track-section="servicios_paquetes" data-track-label="paquete_premium" data-sl-package="premium" data-en-html='Ask about Premium <span class="arr"></span>' data-sl-contact="monthly" data-sl-contact-location="pricing">Consultar por el Premium <span class="arr"></span></a>
       </article>
     </div>
 
-    <p class="biz-package-note" data-anim data-en="Prices are starting points and may vary based on transaction volume, number of bank accounts, employees, payroll frequency, municipalities, tax backlogs and business complexity.">
-      Los precios son desde y pueden variar según volumen de transacciones, cantidad de cuentas bancarias, empleados, frecuencia de nómina, municipios, atrasos contributivos y complejidad del negocio.
-    </p>
+    <div id="alcance-mensual" class="biz-package-note" data-anim>
+      <p data-en="What you receive each month: reconciled books and monthly reports. IVU, quarterly filings, or payroll depend on your package and the obligations that apply to your business.">Qué recibes cada mes: libros conciliados y reportes mensuales. El IVU, los trimestrales o la nómina dependen del paquete y de las obligaciones que apliquen a tu negocio.</p>
+      <p style="margin-top:.65em"><span data-en="See how a report might look. The content depends on the service we agree on.">Mira cómo podría verse un reporte. El contenido depende del servicio acordado.</span>
+        <a href="/assets/ejemplos/reporte-mensual-ilustrativo-es.pdf">Español (PDF)</a> |
+        <a href="/assets/ejemplos/reporte-mensual-ilustrativo-en.pdf">English (PDF)</a>
+      </p>
+      <p style="margin-top:.65em" data-en="The prices shown are starting rates. For a quote, tell us how many transactions and bank accounts you have. If you have employees, tell us how many and how often you run payroll. Municipal filing requirements, past-due filings, and the complexity of your business can also affect the quote.">Los precios publicados son iniciales. Para cotizar, dinos cuántas transacciones y cuentas bancarias manejas. Si tienes empleados, indica cuántos son y con qué frecuencia pagas la nómina. Los municipios, los atrasos contributivos y la complejidad del negocio también pueden afectar la cotización.</p>
+      <p style="margin-top:.65em"><a href="#cambio-de-contable" data-en="See what we review before changing accountants">Qué revisamos para cambiar de contable</a></p>
+    </div>
 
     <details class="biz-compare" data-anim>
-      <summary data-en="View full comparison">Ver comparación rápida</summary>
+      <summary data-en="Compare what each package includes">Comparar lo que incluye cada paquete</summary>
       <div class="biz-compare-table-wrap">
         <table class="biz-compare-table">
           <thead>
@@ -319,7 +324,7 @@
           </thead>
           <tbody>
             <tr><td data-en="Monthly bookkeeping">Bookkeeping mensual</td><td>✓</td><td>✓</td><td>✓</td></tr>
-            <tr><td data-en="Reconciliations">Reconciliaciones</td><td data-en="Basic">Básico</td><td>✓</td><td>✓</td></tr>
+            <tr><td data-en="Basic bank reconciliations">Conciliaciones bancarias básicas</td><td>✓</td><td>✓</td><td>✓</td></tr>
             <tr><td data-en="Monthly reports">Reportes mensuales</td><td>✓</td><td>✓</td><td>✓</td></tr>
             <tr><td data-en="Monthly IVU">IVU mensual</td><td>—</td><td>✓</td><td>✓</td></tr>
             <tr><td data-en="Quarterly reports">Trimestrales</td><td>—</td><td>✓</td><td>✓</td></tr>
@@ -346,47 +351,61 @@
 <section style="padding:88px 0;background:var(--paper)">
   <div class="container">
     <div class="section-head" data-anim style="margin-bottom:48px">
-      <span class="section-tag">Obligaciones corporativas</span>
-      <h2 class="section-title">Obligaciones de tu corporación que <em>cubrimos.</em></h2>
-      <p class="lede">Coordinamos el trabajo mensual y anual para que tengas visibilidad de lo presentado, lo pendiente y la próxima fecha importante.</p>
+      <span class="section-tag" data-en="Business obligations">Obligaciones corporativas</span>
+      <h2 class="section-title" data-en-html="Business obligations we can <em>help with.</em>">Obligaciones de tu corporación que <em>cubrimos.</em></h2>
+      <p class="lede" data-en="These are examples of obligations a business may have. We confirm which apply and which your package covers.">Estas son obligaciones que puede tener un negocio. Confirmamos cuáles aplican y cuáles cubre el paquete que contrates.</p>
     </div>
     <div class="pkg-grid" data-anim>
       <article class="pkg">
         <span class="ltr">01.</span>
-        <h3>Planilla corporativa anual</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Preparamos la planilla anual de la entidad con la información contable organizada y los documentos aplicables.</p>
+        <h3 data-en="Annual corporate tax return">Planilla corporativa anual</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We prepare the entity’s annual return using its books and the applicable documents.">Preparamos la planilla anual de la entidad con la información contable organizada y los documentos aplicables.</p>
       </article>
       <article class="pkg">
         <span class="ltr">02.</span>
-        <h3>Derecho anual al Departamento de Estado</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Damos seguimiento al derecho anual de la entidad —de la corporación y de la LLC— y a la fecha que corresponde para mantenerla al día. La Ley 65-2025 eliminó el informe anual de corporaciones para el año 2025 y años subsiguientes; el derecho anual sigue vigente.</p>
+        <h3 data-en="Department of State annual fee">Derecho anual al Departamento de Estado</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We track your corporation’s or LLC’s annual fee and due date. Act 65-2025 removed the corporate annual report requirement for 2025 and later years. The annual fee still applies.">Damos seguimiento al derecho anual de la entidad —de la corporación y de la LLC— y a la fecha que corresponde para mantenerla al día. La Ley 65-2025 eliminó el informe anual de corporaciones para el año 2025 y años subsiguientes; el derecho anual sigue vigente.</p>
       </article>
       <article class="pkg">
         <span class="ltr">03.</span>
-        <h3>IVU mensual en SURI</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Preparamos y damos seguimiento a la obligación mensual de IVU según las transacciones y tasas aplicables al negocio.</p>
+        <h3 data-en="Monthly sales and use tax in SURI (IVU)">IVU mensual en SURI</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We prepare your monthly IVU filing and track what is due based on the transactions and rates that apply to your business.">Preparamos y damos seguimiento a la obligación mensual de IVU según las transacciones y tasas aplicables al negocio.</p>
       </article>
       <article class="pkg">
         <span class="ltr">04.</span>
-        <h3>Patente municipal</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Organizamos la información necesaria para la declaración de volumen de negocios y la obligación municipal correspondiente.</p>
+        <h3 data-en="Municipal business license tax">Patente municipal</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We organize the information needed for your gross receipts declaration and related municipal filing.">Organizamos la información necesaria para la declaración de volumen de negocios y la obligación municipal correspondiente.</p>
       </article>
       <article class="pkg">
         <span class="ltr">05.</span>
-        <h3>CRIM</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Revisamos la obligación aplicable y coordinamos la información requerida para el cumplimiento relacionado con propiedad mueble.</p>
+        <h3 data-en="Municipal Revenue Collection Center (CRIM)">CRIM</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We review the applicable personal property tax obligation and coordinate the information needed for that filing.">Revisamos la obligación aplicable y coordinamos la información requerida para el cumplimiento relacionado con propiedad mueble.</p>
       </article>
       <article class="pkg">
         <span class="ltr">06.</span>
-        <h3>Nómina y retenciones</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Mantenemos los registros de nómina, depósitos de retenciones e informes patronales bajo un calendario definido.</p>
+        <h3 data-en="Payroll and withholdings">Nómina y retenciones</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We keep payroll records, track withholding deposits and prepare employer reports on the applicable schedule.">Mantenemos los registros de nómina, depósitos de retenciones e informes patronales bajo un calendario definido.</p>
       </article>
       <article class="pkg">
         <span class="ltr">07.</span>
-        <h3>Contribución estimada</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0">Damos seguimiento a los pagos estimados que correspondan para evitar que la obligación anual se acumule sin planificación.</p>
+        <h3 data-en="Estimated tax">Contribución estimada</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65;margin:0" data-en="We track applicable estimated payments so you can plan for the annual obligation.">Damos seguimiento a los pagos estimados que correspondan para evitar que la obligación anual se acumule sin planificación.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="cambio-de-contable" style="padding:clamp(42px,7vw,72px) 0;background:var(--paper);scroll-margin-top:96px" aria-labelledby="cambio-de-contable-titulo">
+  <div class="container" style="max-width:880px">
+    <h2 id="cambio-de-contable-titulo" class="section-title" data-en="Changing accountants in Puerto Rico">Cambiar de contable en Puerto Rico</h2>
+    <p class="lede" data-en="You do not need every file before talking to us. Start with the last month reconciled and any filing or notice that is still outstanding.">No tienes que reunir todos los archivos antes de hablar con nosotros. Para empezar, basta con identificar el último mes conciliado y cualquier radicación o aviso pendiente.</p>
+    <ul style="padding-left:1.35em;line-height:1.65">
+      <li style="margin:.65em 0" data-en="Agree on the starting month. Confirm which period your current accountant will finish, when the new service starts, and who will handle pending deadlines.">Acuerda el mes de inicio. Confirma qué periodo termina tu contable actual, cuándo empieza el nuevo servicio y quién atenderá los vencimientos pendientes.</li>
+      <li style="margin:.65em 0" data-en="Keep your own copies. Where available, gather the ledger or a software export, the last reconciliation, and copies of filed returns with their filing confirmations.">Conserva tus propias copias. Si los tienes, reúne el mayor general o una exportación del sistema, la última conciliación y las radicaciones con sus comprobantes.</li>
+      <li style="margin:.65em 0" data-en="Separate catch-up work from the monthly service. Missing months, corrections, or outstanding filings are reviewed on their own before the recurring scope is agreed.">Separa los atrasos del servicio mensual. Los meses sin cerrar, las correcciones o las radicaciones pendientes se revisan por separado antes de acordar el alcance recurrente.</li>
+      <li style="margin:.65em 0" data-en="Coordinate access with permission. If records or access need to be transferred, agree on who is authorized and how to share them. Do not send passwords or financial documents in the first message.">Coordina los accesos con autorización. Si hace falta transferir archivos o accesos, acuerda quién tiene permiso y cómo se compartirán. No envíes contraseñas ni documentos financieros en el primer mensaje.</li>
+    </ul>
+    <p style="margin:24px 0 0"><a class="btn btn-ghost" href="/contacto/" data-track-event="cta_click" data-track-section="service_card" data-track-label="cambio_de_contable" data-sl-contact-context="transition" data-sl-contact="monthly" data-sl-contact-location="service_card" data-en="Ask about changing accountants">Consultar sobre el cambio de contable</a></p>
   </div>
 </section>
 
@@ -556,7 +575,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

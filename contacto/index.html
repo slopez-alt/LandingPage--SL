@@ -54,7 +54,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NQFQZD4KT0', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.origin + window.location.pathname
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
@@ -117,15 +117,17 @@
 
 
 <!-- ============ HERO INTERNO ============ -->
-<section style="padding:80px 0 64px;background:var(--ivory);border-bottom:1px solid var(--line)">
+<section style="padding:clamp(32px,6vw,64px) 0 clamp(24px,5vw,48px);background:var(--ivory);border-bottom:1px solid var(--line)">
   <div class="container">
     <div>
-      <span style="font-family:var(--mono);font-size:11px;color:var(--gold-text);letter-spacing:.12em;display:block;margin-bottom:16px" data-en="SL · Contact · Puerto Rico">SL · Contacto · Puerto Rico</span>
-      <h1 style="font-family:var(--serif);font-size:clamp(30px,4vw,52px);color:var(--navy);line-height:1.1;margin:0 0 16px;max-width:760px;font-weight:400" data-en-html="Request an initial evaluation.">Solicita una evaluación inicial.</h1>
-      <p style="font-size:17px;color:var(--muted);max-width:560px;line-height:1.65;margin:0;font-weight:300" data-en="Tell us what you need help with. The first conversation is a chance to discuss your situation, with no obligation.">Cuéntanos qué necesitas. La primera conversación es para entender tu situación, sin compromiso.</p>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--gold-text);letter-spacing:.12em;display:block;margin-bottom:16px" data-en="Contact">Contacto</span>
+      <h1 style="font-family:var(--serif);font-size:clamp(30px,4vw,52px);color:var(--navy);line-height:1.1;margin:0 0 16px;max-width:760px;font-weight:400" data-en="Contact Steven">Comunícate con Steven</h1>
+      <p style="font-size:17px;color:var(--muted);max-width:560px;line-height:1.65;margin:0;font-weight:300" data-en="Tell me what you need help with. The initial assessment is free, with no obligation.">Cuéntame qué necesitas. La evaluación inicial es gratuita y sin compromiso.</p>
+      <p style="margin:.55em 0 0;font-size:14px;color:var(--muted)" data-en="Please do not send tax documents or financial information in your first message.">No envíes documentos contributivos ni datos financieros en tu primer mensaje.</p>
       <div class="sl-contact-channel-row">
-        <a href="mailto:s.lopez@accountingsl.com" data-track-section="contact_details" data-en="Email us">Escribir por correo</a>
-        <a href="https://wa.me/17879617041" target="_blank" rel="noopener" data-track-section="contact_details" data-en="Write via WhatsApp">Escribir por WhatsApp</a>
+        <a href="https://wa.me/17879617041" target="_blank" rel="noopener noreferrer" data-sl-context-channel="whatsapp" data-track-section="contact_details" data-en="Write via WhatsApp">Escribir por WhatsApp</a>
+        <a href="tel:+17879617041" data-track-section="contact_details" data-en="Call (787) 961-7041">Llamar al (787) 961-7041</a>
+        <a href="mailto:s.lopez@accountingsl.com" data-sl-context-channel="email" data-track-section="contact_details" data-en="Email Steven">Escribir por correo</a>
         <a href="#solicitud" class="sl-contact-form-choice" data-track-event="contact_form_open" data-track-section="contact_details" data-track-label="local_form_option" data-en="Use the contact form">Usar el formulario</a>
       </div>
     </div>
@@ -137,18 +139,9 @@
   <div class="container">
     <div class="lead-grid">
       <div class="lead-aside" data-anim>
-        <span class="section-tag" data-en="I — Initial evaluation">I — Evaluación inicial</span>
-        <h2 class="section-title" data-en-html="Request a <em>confidential evaluation.</em>" style="margin-top:24px">
-          Solicita una <em>evaluación confidencial.</em>
-        </h2>
-        <p class="lede" data-en="Share your situation briefly. No commitment required — the first conversation is for us to understand your scope and define a clear path forward.">
-          Comparte tu situación brevemente. Sin compromiso — la primera conversación es para entender tu caso y definir un camino claro.
-        </p>
-
+        <h2 class="section-title" data-en="Contact details">Datos de contacto</h2>
         <div class="intake-meta">
-          <span class="im"><span class="dot"></span><span data-en="Confidential">Confidencial</span></span>
-          <span class="im"><span class="dot"></span><span data-en="No commitment">Sin compromiso</span></span>
-          <span class="im"><span class="dot"></span><span data-en="Response within 1 business day">Respuesta en 1 día hábil</span></span>
+          <span class="im"><span class="dot"></span><span data-en="Personal reply">Respuesta personal</span></span>
         </div>
 
         <div class="contact-block">
@@ -172,7 +165,12 @@
       </div>
 
       <div data-anim id="solicitud" style="scroll-margin-top:96px">
+        <h2 class="section-title" id="contact-form-title" data-en="Contact form">Formulario de contacto</h2>
         <p style="font-size:12px;color:var(--muted);font-family:var(--mono);line-height:1.6;margin:0 0 16px;padding:12px 16px;background:var(--ivory);border-radius:4px;border-left:3px solid var(--line)" data-en="Tell Steven what you need help with. If you received a notice, include the agency and the response deadline. Do not share Social Security numbers, full tax documents, or sensitive financial information in this initial message.">Cuéntale a Steven qué necesitas y, si recibiste un aviso, indica la agencia y la fecha de respuesta. No incluyas números de Seguro Social, documentos contributivos completos ni información financiera sensible en este primer mensaje.</p>
+        <aside id="sl-contact-selection" hidden style="margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-radius:4px">
+          <p style="margin:0 0 6px" data-en="If helpful, copy this into the form and edit it before sending.">Si te sirve, copia este mensaje en el formulario y edítalo antes de enviarlo.</p>
+          <p style="margin:0" data-sl-shown-context></p>
+        </aside>
         <!-- Formulario Tally -->
         <div class="form-embed-card">
           <iframe
@@ -183,12 +181,12 @@
             frameborder="0"
             marginheight="0"
             marginwidth="0"
-            title="Solicitud de evaluación inicial">
+            title="SL Accounting Services PR" aria-labelledby="contact-form-title">
           </iframe>
         </div>
         <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">
-          <span data-en="Having trouble loading the form?">¿No carga el formulario?</span>
-          <a href="https://tally.so/r/kdJ6rM" target="_blank" rel="noopener noreferrer" data-track-event="contact_form_open" data-track-section="contable_form" data-track-label="tally_fallback" data-en="Open the form in a new tab">Abre el formulario en otra pestaña</a>.
+          <span data-en="If the embedded form does not load,">Si no carga el formulario,</span>
+          <a href="https://tally.so/r/kdJ6rM" target="_blank" rel="noopener noreferrer" data-track-event="contact_form_open" data-track-section="contable_form" data-track-label="tally_fallback" data-en="open it in a new tab">ábrelo en otra pestaña</a>.
         </p>
       </div>
     </div>
@@ -225,7 +223,7 @@
         </details>
         <details class="q">
           <summary data-en-html="Do you work with individuals and businesses? <span class=&quot;pl&quot;></span>">¿Trabajan con individuos y negocios? <span class="pl"></span></summary>
-          <p data-en="Yes. We serve individuals, independent professionals, freelancers, small and mid-sized businesses, corporations, and entities under tax incentives.">Sí. Atendemos individuos, profesionales independientes, freelancers, negocios pequeños y medianos, corporaciones y entidades bajo incentivos contributivos.</p>
+          <p data-en="Yes. I work with individuals, self-employed professionals, small and mid-sized businesses, and corporations. I’m not taking on new Act 60 clients.">Sí. Atiendo individuos, profesionales por cuenta propia, negocios pequeños y medianos, y corporaciones. No acepto nuevos clientes bajo Ley 60.</p>
         </details>
         <details class="q">
           <summary data-en-html="Can you help me if I have late returns? <span class=&quot;pl&quot;></span>">¿Pueden ayudarme si tengo planillas atrasadas? <span class="pl"></span></summary>
@@ -253,7 +251,7 @@
     <div data-anim>
       <span style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:14px" data-en="III — Next step">III — Próximo paso</span>
       <h2 style="font-family:var(--serif);font-size:clamp(20px,2.4vw,30px);color:#fff;margin:0 0 8px;font-weight:400" data-en-html="Prefer to write directly?">¿Prefieres escribir directamente?</h2>
-      <p style="font-size:13px;color:rgba(255,255,255,.58);margin:0;font-family:var(--mono)" data-en="WhatsApp · Response within 1 business day">WhatsApp · Respuesta en 1 día hábil</p>
+      <p style="font-size:13px;color:rgba(255,255,255,.58);margin:0;font-family:var(--mono)" data-en="Write to Steven on WhatsApp">Escríbele a Steven por WhatsApp</p>
     </div>
     <div style="flex-shrink:0" data-anim>
       <a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="btn btn-light" data-track-section="cta_final" data-en-html="Write via WhatsApp <span class=&quot;arr&quot;></span>">Escribir por WhatsApp <span class="arr"></span></a>
@@ -335,6 +333,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

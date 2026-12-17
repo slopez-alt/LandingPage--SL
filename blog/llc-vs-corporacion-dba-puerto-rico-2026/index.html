@@ -111,7 +111,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NQFQZD4KT0', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.origin + window.location.pathname
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
@@ -347,25 +347,6 @@
           </ul>
         </nav>
 
-        <div class="blog-sidebar-cta">
-          <p data-en="Still not sure which structure fits you?">¿Todavía no sabes qué estructura te conviene?</p>
-          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:-4px 0 14px;font-weight:400" data-en="We review your operation and the tax and compliance implications of each option before you register.">Revisamos tu operación y las implicaciones contributivas y de cumplimiento de cada alternativa antes de que registres.</p>
-          <a href="/contacto/"
-             class="btn btn-gold"
-             data-track-event="cta_click"
-             data-track-section="blog_sidebar"
-             data-track-label="cta_sidebar_estructura"
-             data-en-html='Review my structure <span class="arr"></span>' data-sl-contact="general" data-sl-contact-location="sidebar">
-            Revisar mi estructura <span class="arr"></span>
-          </a>
-          <a href="https://wa.me/17879617041"
-             target="_blank"
-             rel="noopener"
-             class="blog-sidebar-wa"
-             data-en="or write via WhatsApp">
-            o escribe por WhatsApp
-          </a>
-        </div>
 
       </aside>
     </div>
@@ -375,11 +356,10 @@
 <!-- CTA FINAL -->
 <section style="padding:64px 0;background:var(--navy);text-align:center">
   <div class="container">
-    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en-html="Do you have questions about your situation?<br><em>Request a free initial evaluation.</em>">¿Tienes dudas sobre tu situación?<br><em>Solicita una evaluación inicial gratuita.</em></h2>
-    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="No commitment. The first conversation is to understand your case.">Sin compromiso. La primera conversación es para entender tu caso.</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en="Already chosen a business structure?">¿Ya elegiste una estructura?</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="Tell us what kind of business you’ll run and what you need to organize. We can review your ongoing accounting needs separately from the legal choice of entity.">Cuéntanos qué tipo de negocio vas a operar y qué necesitas organizar. Podemos evaluar qué trabajo contable será recurrente, por separado de la decisión legal sobre la entidad.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html='Review my compliance <span class="arr"></span>' data-sl-contact="general" data-sl-contact-location="article_cta">Revisar mi cumplimiento <span class="arr"></span></a>
-      <a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_whatsapp" data-en-html='Write via WhatsApp <span class="arr"></span>'>Escribir por WhatsApp <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-sl-contact="choose" data-sl-contact-intent="monthly" data-sl-contact-context="entity" data-sl-contact-location="article_cta" data-en="Ask about my business accounting">Consultar sobre la contabilidad de mi negocio</a>
     </div>
   </div>
 </section>
@@ -490,7 +470,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

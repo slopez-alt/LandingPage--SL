@@ -11,3 +11,5 @@ exclude:
   - docs/
   - scripts/
   - tracking-placeholder.md
+  - README.md
+  - _tests/

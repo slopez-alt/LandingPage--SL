@@ -146,7 +146,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NQFQZD4KT0', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.origin + window.location.pathname
   });
 </script>
 <link rel="stylesheet" href="/assets/css/site-navigation.css">
@@ -413,24 +413,7 @@
           </ul>
         </nav>
 
-        <div class="blog-sidebar-cta">
-          <p data-en="Questions about your situation?">¿Tienes dudas sobre tu situación?</p>
-          <a href="/contacto/"
-             class="btn btn-gold"
-             data-track-event="cta_click"
-             data-track-section="blog_sidebar"
-             data-track-label="cta_sidebar"
-             data-en-html='Evaluate my case <span class="arr"></span>' data-sl-contact="general" data-sl-contact-location="sidebar">
-            Evaluar mi caso <span class="arr"></span>
-          </a>
-          <a href="https://wa.me/17879617041"
-             target="_blank"
-             rel="noopener"
-             class="blog-sidebar-wa"
-             data-en="or write via WhatsApp">
-            o escribe por WhatsApp
-          </a>
-        </div>
+
 
       </aside>
     </div>
@@ -440,11 +423,11 @@
 <!-- CTA FINAL -->
 <section style="padding:64px 0;background:var(--navy);text-align:center">
   <div class="container">
-    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en-html="Do you have questions about your situation?<br><em>Request a free initial evaluation.</em>">¿Tienes dudas sobre tu situación?<br><em>Solicita una evaluación inicial gratuita.</em></h2>
-    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="If the balance in SURI does not match your payments, tell us the period involved and what the account statement shows. There is no obligation to proceed.">Si SURI refleja un saldo que no cuadra con tus pagos, cuéntanos de qué periodo es y qué ves en el estado de cuenta. La consulta inicial no te compromete.</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,2.8vw,36px);color:#fff;line-height:1.25;margin:0 0 16px;font-weight:400" data-en="Does the balance in SURI differ from your payments?">¿El saldo en SURI no cuadra con tus pagos?</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,.62);max-width:400px;margin:0 auto 28px;font-weight:300" data-en="Tell us which period you are reviewing and what does not match. Do not share your login credentials.">Indícanos qué periodo estás revisando y qué no cuadra. No compartas tu usuario ni contraseña.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-en-html='Review my compliance <span class="arr"></span>' data-sl-contact="general" data-sl-contact-location="article_cta">Revisar mi cumplimiento <span class="arr"></span></a>
-      <a href="https://wa.me/17879617041" target="_blank" rel="noopener" class="btn btn-on-dark" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_whatsapp" data-en-html='Write via WhatsApp <span class="arr"></span>'>Escribir por WhatsApp <span class="arr"></span></a>
+      <a href="/contacto/" class="btn btn-gold" data-track-event="cta_click" data-track-section="blog_article" data-track-label="cta_articulo_contacto" data-sl-contact="general" data-sl-contact-location="article_cta" data-en="Ask about a SURI balance">Consultar sobre un balance en SURI</a>
+
     </div>
   </div>
 </section>
@@ -555,7 +538,7 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/main.min.js?v=universal-contact-02"></script>
-<script defer src="/assets/js/contact-routing.js?v=2"></script>
+<script defer src="/assets/js/main.min.js?v=cro-review-02"></script>
+<script defer src="/assets/js/contact-routing.js?v=cro-review-02"></script>
 </body>
 </html>

@@ -95,7 +95,20 @@
         const stored = localStorage.getItem('sl_lang');
         if (stored === 'en' || stored === 'es') current = stored;
       } catch(e) {}
-      if (current === 'en') setLang('en');
+      function contactLinkLanguage(){
+        if (!/^\/contacto(?:\/|$)/.test(location.pathname) || !location.hash.startsWith('#solicitud?')) return '';
+        const [language, duplicate] = new URLSearchParams(location.hash.slice('#solicitud?'.length)).getAll('lang');
+        return duplicate === undefined && (language === 'en' || language === 'es') ? language : '';
+      }
+      current = contactLinkLanguage() || current;
+      if (current === 'en') setLang('en', false);
+      if (/^\/contacto(?:\/|$)/.test(location.pathname)) window.addEventListener('hashchange', () => {
+        const language = contactLinkLanguage();
+        if (language && current !== language) {
+          current = language;
+          setLang(language, false);
+        }
+      });
     }
 
     TOGGLE.addEventListener('click', () => {
@@ -1294,6 +1307,53 @@
       return CTA_LOCATION_MAP[raw] || raw;
     }
 
+    // Closed vocabulary only; no referrer string, query, or user input.
+    function contentGroup(path){
+      if (path === '/') return 'home';
+      if (/^\/blog(?:\/|$)/.test(path)) return 'editorial';
+      if (/^\/herramientas\/(?:calendario-contributivo-pr|calculadora-alivio-contributivo-2025)(?:\/|$)/.test(path)) return 'tools';
+      if (/^\/(?:servicios|contabilidad-mensual-corporaciones|planillas-puerto-rico|clientes-atrasados|contable-en-(?:caguas|puerto-rico))(?:\/|$)/.test(path)) return 'commercial';
+      return '';
+    }
+
+    var SOURCE_GROUP = contentGroup(location.pathname);
+    var PREVIOUS_GROUP = '';
+    try {
+      var previous = new URL(document.referrer);
+      if (previous.origin === location.origin) PREVIOUS_GROUP = contentGroup(previous.pathname);
+    } catch (err) { /* direct or unavailable */ }
+
+    function commercialParams(payload){
+      payload.content_group = SOURCE_GROUP;
+      payload.previous_content_group = PREVIOUS_GROUP;
+      return payload;
+    }
+
+    document.querySelectorAll('a[data-sl-package]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var selected = el.getAttribute('data-sl-package');
+        if (['basic','intermediate','premium'].indexOf(selected) < 0) return;
+        send('service_package_select', commercialParams({
+          package_tier: selected, cta_location: 'pricing', landing_intent: LANDING_INTENT
+        }));
+      });
+    });
+
+    var contactIntents = ['general','monthly','tax','late'];
+    var contactLocations = ['navigation','header','hero','service_card','services','routes','situations','final_cta','pricing','sidebar',
+      'article_cta','contact_details','contact','footer','unclassified'];
+    function commercialTier(selected){
+      return ['basic','intermediate','premium'].indexOf(selected.tier) >= 0 ? selected.tier : '';
+    }
+    document.addEventListener('sl:contact-open', function(event){
+      var selected = event.detail || {};
+      if (contactIntents.indexOf(selected.intent) < 0 || contactLocations.indexOf(selected.location) < 0) return;
+      send('contact_chooser_open', commercialParams({
+        cta_location: selected.location, landing_intent: LANDING_INTENT, requested_service: selected.intent, package_tier: commercialTier(selected)
+      }));
+    });
+
     // 1) Se conserva el evento generico existente para no romper el historico.
     document.querySelectorAll('[data-track-event]').forEach(function(el){
       el.addEventListener('click', function(){
@@ -1350,16 +1410,14 @@
       var selected = event.detail || {};
       var methodEvents = { email:'email_click', whatsapp:'whatsapp_click', phone:'phone_click', form:'contact_form_open' };
       var methods = ['email','whatsapp','phone','form'];
-      var intents = ['general','monthly','tax','late'];
-      var locations = ['navigation','hero','service_card','final_cta','pricing','sidebar',
-        'article_cta','contact_details','footer','unclassified'];
-      if (methods.indexOf(selected.method) < 0 || intents.indexOf(selected.intent) < 0 ||
-          locations.indexOf(selected.location) < 0) return;
+      if (methods.indexOf(selected.method) < 0 || contactIntents.indexOf(selected.intent) < 0 ||
+          contactLocations.indexOf(selected.location) < 0) return;
       send(methodEvents[selected.method], {
         contact_method: selected.method,
         cta_location: selected.location,
         landing_intent: LANDING_INTENT,
-        requested_service: selected.intent
+        requested_service: selected.intent,
+        package_tier: commercialTier(selected)
       });
     });
 
